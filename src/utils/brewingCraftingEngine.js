@@ -336,11 +336,11 @@ export function getBrewingResult(bottleItem, ingredientId) {
         baseRes.isLingering = true;
         baseRes.isSplash = true;
         baseRes.sprite = getPotionSprite(baseRes.itemId, true, true);
-        baseRes.name = `Осідальне ${baseRes.name.toLowerCase()}`;
+        baseRes.name = `Оседающее ${baseRes.name.toLowerCase()}`;
       } else if (isSplash) {
         baseRes.isSplash = true;
         baseRes.sprite = getPotionSprite(baseRes.itemId, true, false);
-        baseRes.name = `Вибухове ${baseRes.name.toLowerCase()}`;
+        baseRes.name = `Взрывное ${baseRes.name.toLowerCase()}`;
       }
       return baseRes;
     }
@@ -359,10 +359,10 @@ export function getBrewingResult(bottleItem, ingredientId) {
     };
     if (isThisLingering) {
       res.sprite = getPotionSprite('potion_weakness', true, true);
-      res.name = `Осідальне ${res.name.toLowerCase()}`;
+      res.name = `Оседающее ${res.name.toLowerCase()}`;
     } else if (isThisSplash) {
       res.sprite = getPotionSprite('potion_weakness', true, false);
-      res.name = `Вибухове ${res.name.toLowerCase()}`;
+      res.name = `Взрывное ${res.name.toLowerCase()}`;
     }
     return res;
   }
@@ -404,13 +404,13 @@ export function getBrewingResult(bottleItem, ingredientId) {
 
     if (invRes) {
       if (invRes.isLevel2) invRes.name += ' II';
-      if (invRes.isExtended) invRes.name += ' (Подовжене)';
+      if (invRes.isExtended) invRes.name += ' (Продлённое)';
       if (isLingering) {
         invRes.sprite = getPotionSprite(invRes.itemId, true, true);
-        invRes.name = `Осідальне ${invRes.name.toLowerCase()}`;
+        invRes.name = `Оседающее ${invRes.name.toLowerCase()}`;
       } else if (isSplash) {
         invRes.sprite = getPotionSprite(invRes.itemId, true, false);
-        invRes.name = `Вибухове ${invRes.name.toLowerCase()}`;
+        invRes.name = `Взрывное ${invRes.name.toLowerCase()}`;
       }
       return invRes;
     }
@@ -438,8 +438,8 @@ export function getBrewingResult(bottleItem, ingredientId) {
       return {
         ...bottleItem,
         isExtended: true,
-        name: `${bottleItem.name} (Подовжене)`,
-        description: `${baseDef.description} (Подовжений час дії)`
+        name: `${bottleItem.name} (Продлённое)`,
+        description: `${baseDef.description} (Продлённое время действия)`
       };
     }
   }
@@ -463,7 +463,7 @@ export function getBrewingResult(bottleItem, ingredientId) {
         ...bottleItem,
         isLevel2: true,
         name: `${bottleItem.name} ${bId === 'potion_slowness' ? 'IV' : 'II'}`,
-        description: `${baseDef.description} (Посилена дія ${bId === 'potion_slowness' ? 'IV' : 'II'} рівня)`
+        description: `${baseDef.description} (Усиленное действие ${bId === 'potion_slowness' ? 'IV' : 'II'} уровня)`
       };
     }
   }
@@ -483,7 +483,7 @@ export function getBrewingResult(bottleItem, ingredientId) {
       ...bottleItem,
       isSplash: true,
       sprite: getPotionSprite(bId, true, false),
-      name: `Вибухове ${bottleItem.name.toLowerCase()}`
+      name: `Взрывное ${bottleItem.name.toLowerCase()}`
     };
   }
 
@@ -503,7 +503,7 @@ export function getBrewingResult(bottleItem, ingredientId) {
       ...bottleItem,
       isLingering: true,
       sprite: getPotionSprite(bId, true, true),
-      name: `Осідальне ${bottleItem.name.replace('Вибухове ', '').toLowerCase()}`
+      name: `Оседающее ${bottleItem.name.replace('Взрывное ', '').toLowerCase()}`
     };
   }
 

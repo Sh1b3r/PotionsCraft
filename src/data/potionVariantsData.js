@@ -1,38 +1,38 @@
 import { MINECRAFT_ITEMS, getPotionSprite } from './minecraftItemIcons.js';
 
 export const BASE_POTION_CONFIGS = [
-  { id: 'water_bottle', catalogId: 'water_bottle', name: 'Пляшечка води', color: '#385dc6' },
-  { id: 'awkward_potion', catalogId: 'awkward_potion', name: 'Незграбне зілля', color: '#5b5ee6' },
-  { id: 'thick_potion', catalogId: 'thick_potion', name: 'Густе зілля', color: '#5b5ee6' },
-  { id: 'mundane_potion', catalogId: 'mundane_potion', name: 'Звичайне зілля', color: '#5b5ee6' }
+  { id: 'water_bottle', catalogId: 'water_bottle', name: 'Бутылочка воды', color: '#385dc6' },
+  { id: 'awkward_potion', catalogId: 'awkward_potion', name: 'Неловкое зелье', color: '#5b5ee6' },
+  { id: 'thick_potion', catalogId: 'thick_potion', name: 'Густое зелье', color: '#5b5ee6' },
+  { id: 'mundane_potion', catalogId: 'mundane_potion', name: 'Примитивное зелье', color: '#5b5ee6' }
 ];
 
 export const POTION_CONFIGS = [
-  { id: 'potion_swiftness', catalogId: 'swiftness', name: 'Зілля швидкості', extendable: true, upgradable: true },
-  { id: 'potion_fire_resistance', catalogId: 'fire_resistance', name: 'Зілля вогнестійкості', extendable: true, upgradable: false },
-  { id: 'potion_night_vision', catalogId: 'night_vision', name: 'Зілля нічного бачення', extendable: true, upgradable: false },
-  { id: 'potion_healing', catalogId: 'healing', name: 'Зілля зцілення', extendable: false, upgradable: true },
-  { id: 'potion_poison', catalogId: 'poison', name: 'Зілля отруєння', extendable: true, upgradable: true },
-  { id: 'potion_regeneration', catalogId: 'regeneration', name: 'Зілля регенерації', extendable: true, upgradable: true },
-  { id: 'potion_strength', catalogId: 'strength', name: 'Зілля сили', extendable: true, upgradable: true },
-  { id: 'potion_slowness', catalogId: 'slowness', name: 'Зілля сповільнення', extendable: true, upgradable: true, levelLabel: 'IV' },
-  { id: 'potion_harming', catalogId: 'harming', name: 'Зілля шкоди', extendable: false, upgradable: true },
-  { id: 'potion_invisibility', catalogId: 'invisibility', name: 'Зілля невидимості', extendable: true, upgradable: false },
-  { id: 'potion_water_breathing', catalogId: 'water_breathing', name: 'Зілля підводного дихання', extendable: true, upgradable: false },
-  { id: 'potion_leaping', catalogId: 'leaping', name: 'Зілля стрибучості', extendable: true, upgradable: true },
-  { id: 'potion_weakness', catalogId: 'weakness', name: 'Зілля слабкості', extendable: true, upgradable: false },
-  { id: 'potion_slow_falling', catalogId: 'slow_falling', name: 'Зілля повільного падіння', extendable: true, upgradable: false },
-  { id: 'potion_turtle_master', catalogId: 'turtle_master', name: 'Зілля майстра черепахи', extendable: true, upgradable: true },
-  { id: 'potion_oozing', catalogId: 'oozing', name: 'Зілля сочіння', extendable: false, upgradable: false },
-  { id: 'potion_weaving', catalogId: 'weaving', name: 'Зілля плетіння', extendable: false, upgradable: false },
-  { id: 'potion_infestation', catalogId: 'infestation', name: 'Зілля зараження', extendable: false, upgradable: false },
-  { id: 'potion_wind_charging', catalogId: 'wind_charging', name: 'Зілля заряду вітру', extendable: false, upgradable: false }
+  { id: 'potion_swiftness', catalogId: 'swiftness', name: 'Зелье скорости', extendable: true, upgradable: true },
+  { id: 'potion_fire_resistance', catalogId: 'fire_resistance', name: 'Зелье огнестойкости', extendable: true, upgradable: false },
+  { id: 'potion_night_vision', catalogId: 'night_vision', name: 'Зелье ночного зрения', extendable: true, upgradable: false },
+  { id: 'potion_healing', catalogId: 'healing', name: 'Зелье лечения', extendable: false, upgradable: true },
+  { id: 'potion_poison', catalogId: 'poison', name: 'Зелье яда', extendable: true, upgradable: true },
+  { id: 'potion_regeneration', catalogId: 'regeneration', name: 'Зелье регенерации', extendable: true, upgradable: true },
+  { id: 'potion_strength', catalogId: 'strength', name: 'Зелье силы', extendable: true, upgradable: true },
+  { id: 'potion_slowness', catalogId: 'slowness', name: 'Зелье замедления', extendable: true, upgradable: true, levelLabel: 'IV' },
+  { id: 'potion_harming', catalogId: 'harming', name: 'Зелье вреда', extendable: false, upgradable: true },
+  { id: 'potion_invisibility', catalogId: 'invisibility', name: 'Зелье невидимости', extendable: true, upgradable: false },
+  { id: 'potion_water_breathing', catalogId: 'water_breathing', name: 'Зелье водного дыхания', extendable: true, upgradable: false },
+  { id: 'potion_leaping', catalogId: 'leaping', name: 'Зелье прыгучести', extendable: true, upgradable: true },
+  { id: 'potion_weakness', catalogId: 'weakness', name: 'Зелье слабости', extendable: true, upgradable: false },
+  { id: 'potion_slow_falling', catalogId: 'slow_falling', name: 'Зелье медленного падения', extendable: true, upgradable: false },
+  { id: 'potion_turtle_master', catalogId: 'turtle_master', name: 'Зелье повелителя черепах', extendable: true, upgradable: true },
+  { id: 'potion_oozing', catalogId: 'oozing', name: 'Зелье просачивания', extendable: false, upgradable: false },
+  { id: 'potion_weaving', catalogId: 'weaving', name: 'Зелье плетения', extendable: false, upgradable: false },
+  { id: 'potion_infestation', catalogId: 'infestation', name: 'Зелье заражения', extendable: false, upgradable: false },
+  { id: 'potion_wind_charging', catalogId: 'wind_charging', name: 'Зелье ветряного заряда', extendable: false, upgradable: false }
 ];
 
 const DELIVERIES = [
-  { id: 'regular', label: 'Звичайне', prefix: '' },
-  { id: 'splash', label: 'Вибухове', prefix: 'Вибухове ' },
-  { id: 'lingering', label: 'Осідальне', prefix: 'Осідальне ' }
+  { id: 'regular', label: 'Обычное', prefix: '' },
+  { id: 'splash', label: 'Взрывное', prefix: 'Взрывное ' },
+  { id: 'lingering', label: 'Оседающее', prefix: 'Оседающее ' }
 ];
 
 /**
@@ -53,9 +53,9 @@ function buildAllPotionVariants() {
 
       let formattedName = '';
       if (base.id === 'water_bottle') {
-        if (del.id === 'regular') formattedName = 'Пляшечка води';
-        else if (del.id === 'splash') formattedName = 'Вибухова пляшечка води';
-        else formattedName = 'Осідальна пляшечка води';
+        if (del.id === 'regular') formattedName = 'Бутылочка воды';
+        else if (del.id === 'splash') formattedName = 'Взрывная бутылочка воды';
+        else formattedName = 'Оседающая бутылочка воды';
       } else {
         if (del.id === 'regular') formattedName = base.name;
         else formattedName = `${del.prefix}${base.name.toLowerCase()}`;
@@ -70,7 +70,7 @@ function buildAllPotionVariants() {
         baseName: base.name,
         name: formattedName,
         tier: 'base',
-        tierLabel: 'Базове',
+        tierLabel: 'Базовое',
         delivery: del.id,
         deliveryLabel: del.label,
         isBase: true,
@@ -86,13 +86,13 @@ function buildAllPotionVariants() {
 
   // 2. Add 19 Effect Potions with all tiers (123 variants)
   for (const config of POTION_CONFIGS) {
-    const tiers = [{ id: 'base', label: 'Базове', suffix: '' }];
+    const tiers = [{ id: 'base', label: 'Базовое', suffix: '' }];
     if (config.extendable) {
-      tiers.push({ id: 'extended', label: 'Подовжене (+редстоун)', suffix: ' (Подовжене)' });
+      tiers.push({ id: 'extended', label: 'Продлённое (+редстоун)', suffix: ' (Продлённое)' });
     }
     if (config.upgradable) {
       const lvl = config.levelLabel || 'II';
-      tiers.push({ id: 'level2', label: `Посилене ${lvl} (+світлопил)`, suffix: ` ${lvl}` });
+      tiers.push({ id: 'level2', label: `Усиленное ${lvl} (+светопыль)`, suffix: ` ${lvl}` });
     }
 
     for (const tier of tiers) {

@@ -116,7 +116,7 @@ export const MINECRAFT_ITEMS = {
   },
   dragons_breath: {
     id: 'dragons_breath',
-    name: 'Dragons Breath',
+    name: 'Дыхание дракона',
     sprite: "/Dragon's_Breath_JE2_BE2.png",
     maxStack: 64,
   },
@@ -372,7 +372,7 @@ export const MINECRAFT_ITEMS = {
 
   // Additional Brewing Ingredients
   rabbit_foot: {
-    id: 'rabbit_foot', name: 'Rabbits Foot',
+    id: 'rabbit_foot', name: 'Кроличья лапка',
     sprite: '/items/rabbit_foot.png', maxStack: 64,
   },
   phantom_membrane: {
@@ -411,7 +411,7 @@ export const MINECRAFT_ITEMS = {
   },
   dragon_breath: {
     id: 'dragon_breath',
-    name: 'Dragons Breath',
+    name: 'Дыхание дракона',
     sprite: "/Dragon's_Breath_JE2_BE2.png",
     maxStack: 64,
   },
@@ -423,7 +423,7 @@ export const MINECRAFT_ITEMS = {
   },
   sculk_catalyst: {
     id: 'sculk_catalyst',
-    name: 'Катализатор sculk',
+    name: 'Скалк-катализатор',
     sprite: '/items/sculk_catalyst.png',
     maxStack: 64,
   },

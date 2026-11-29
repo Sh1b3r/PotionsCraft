@@ -7,21 +7,8 @@ export default function BaseModifiersTable() {
 
   const rows = useMemo(() => {
     const weaknessPotion = getPotion('weakness');
-    const splashWaterName = (() => {
-      const splashPrefix = lang === 'ru' ? 'Взрывная ' : lang === 'uk' ? 'Вибухова ' : 'Splash ';
-      const waterName = getItemName('water_bottle');
-      if (lang === 'en') return 'Splash Water Bottle';
-      if (lang === 'ru') return 'Взрывная бутылочка воды';
-      if (lang === 'uk') return 'Вибухова пляшка води';
-      return `${splashPrefix}${waterName}`;
-    })();
-
-    const lingeringWaterName = (() => {
-      if (lang === 'en') return 'Lingering Water Bottle';
-      if (lang === 'ru') return 'Оседающая бутылочка воды';
-      if (lang === 'uk') return 'Осідальна пляшка води';
-      return getItemName('water_bottle');
-    })();
+    const splashWaterName = getItemName('splash_water_bottle');
+    const lingeringWaterName = getItemName('lingering_water_bottle');
 
     return [
       {

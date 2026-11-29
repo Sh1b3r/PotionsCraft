@@ -1536,7 +1536,7 @@ export const ITEM_NAMES = {
     zh: '工作台', ja: '作業台', ko: '제작대'
   },
   water_bottle: {
-    ru: 'Бутылочка воды', uk: 'Пляшка води', en: 'Water Bottle', de: 'Wasserflasche', fr: 'Fiole d\'eau',
+    ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche', fr: 'Fiole d\'eau',
     es: 'Frasco con agua', pl: 'Butelka wody', pt: 'Frasco com Água', it: 'Ampolla d\'acqua',
     zh: '水瓶', ja: '水入り瓶', ko: '물병'
   },
@@ -1676,7 +1676,7 @@ export const ITEM_NAMES = {
     zh: '幽匿催发体', ja: 'スカルクカタリスト', ko: '스컬크 촉매'
   },
   splash_water_bottle: {
-    ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшка води', en: 'Splash Water Bottle', de: 'Spritzwasserflasche', fr: 'Fiole d\'eau explosive',
+    ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшечка води', en: 'Splash Water Bottle', de: 'Spritzwasserflasche', fr: 'Fiole d\'eau explosive',
     es: 'Frasco de agua arrojadizo', pl: 'Eksplodująca butelka wody', pt: 'Frasco de Água para Arremesso', it: 'Ampolla d\'acqua esplosiva',
     zh: '喷溅水瓶', ja: 'スプラッシュ水入り瓶', ko: '투척용 물병'
   },

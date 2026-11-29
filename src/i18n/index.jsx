@@ -128,31 +128,44 @@ export function I18nProvider({ children }) {
                         POTIONS_LOCALIZED[variant.catalogId]?.en ||
                         POTIONS_LOCALIZED[variant.catalogId]?.uk;
 
-      if (variant.isBase) {
-        if (variant.potionId === 'water_bottle' || variant.potionId === 'splash_water_bottle' || variant.potionId === 'lingering_water_bottle') {
-          const waterBottleTranslations = {
-            regular: {
-              ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche',
-              fr: "Fiole d'eau", es: 'Botella con agua', pl: 'Butelka wody', pt: 'Frasco de Água',
-              it: "Ampolla d'acqua", zh: '水瓶', ja: '水入り瓶', ko: '물병'
-            },
-            splash: {
-              ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшечка води', en: 'Splash Water Bottle', de: 'Wurfwasserflasche',
-              fr: "Fiole d'eau jetable", es: 'Botella arrojadiza con agua', pl: 'Rzucana butelka wody', pt: 'Frasco de Água Arremessável',
-              it: "Ampolla da lancio d'acqua", zh: '喷溅型水瓶', ja: 'スプラッシュ水入り瓶', ko: '투척용 물병'
-            },
-            lingering: {
-              ru: 'Оседающая бутылочка воды', uk: 'Осідальна пляшечка води', en: 'Lingering Water Bottle', de: 'Verweilwasserflasche',
-              fr: "Fiole d'eau persistante", es: 'Botella con agua persistente', pl: 'Trwała butelka wody', pt: 'Frasco de Água Prolongado',
-              it: "Ampolla persistente d'acqua", zh: '滞留型水瓶', ja: '残留水入り瓶', ko: '잔류형 물병'
-            }
-          };
-          return waterBottleTranslations[variant.delivery]?.[lang] ||
-                 waterBottleTranslations[variant.delivery]?.en ||
-                 waterBottleTranslations[variant.delivery]?.uk ||
-                 variant.name;
-        }
+      const isWaterBottleVariant =
+        variant.potionId === 'water_bottle' ||
+        variant.potionId === 'splash_water_bottle' ||
+        variant.potionId === 'lingering_water_bottle' ||
+        variant.catalogId === 'water_bottle';
 
+      if (isWaterBottleVariant) {
+        const waterDelivery =
+          variant.delivery ||
+          (variant.potionId === 'lingering_water_bottle'
+            ? 'lingering'
+            : variant.potionId === 'splash_water_bottle'
+              ? 'splash'
+              : 'regular');
+        const waterBottleTranslations = {
+          regular: {
+            ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche',
+            fr: "Fiole d'eau", es: 'Botella con agua', pl: 'Butelka wody', pt: 'Frasco de Água',
+            it: "Ampolla d'acqua", zh: '水瓶', ja: '水入り瓶', ko: '물병'
+          },
+          splash: {
+            ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшечка води', en: 'Splash Water Bottle', de: 'Wurfwasserflasche',
+            fr: "Fiole d'eau jetable", es: 'Botella arrojadiza con agua', pl: 'Rzucana butelka wody', pt: 'Frasco de Água Arremessável',
+            it: "Ampolla da lancio d'acqua", zh: '喷溅型水瓶', ja: 'スプラッシュ水入り瓶', ko: '투척용 물병'
+          },
+          lingering: {
+            ru: 'Оседающая бутылочка воды', uk: 'Осідальна пляшечка води', en: 'Lingering Water Bottle', de: 'Verweilwasserflasche',
+            fr: "Fiole d'eau persistante", es: 'Botella con agua persistente', pl: 'Trwała butelka wody', pt: 'Frasco de Água Prolongado',
+            it: "Ampolla persistente d'acqua", zh: '滞留型水瓶', ja: '残留水入り瓶', ko: '잔류형 물병'
+          }
+        };
+        return waterBottleTranslations[waterDelivery]?.[lang] ||
+               waterBottleTranslations[waterDelivery]?.en ||
+               waterBottleTranslations[waterDelivery]?.uk ||
+               variant.name;
+      }
+
+      if (variant.isBase) {
         const baseItemName = getItemName(variant.potionId || variant.catalogId);
         if (variant.delivery === 'regular') return baseItemName;
         if (lang === 'ru') {
