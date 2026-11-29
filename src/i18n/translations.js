@@ -1554,6 +1554,261 @@ export const ITEM_NAMES = {
     ru: 'Примитивное зелье', uk: 'Звичайне зілля', en: 'Mundane Potion', de: 'Gewöhnlicher Trank', fr: 'Potion banale',
     es: 'Poción vulgar', pl: 'Zwyczajna mikstura', pt: 'Poção Comum', it: 'Pozione ordinaria',
     zh: '平凡的药水', ja: '平凡なポーション', ko: '평범한 물약'
+  },
+  slime_ball: {
+    ru: 'Слизистый шар', uk: 'Слизистий шар', en: 'Slimeball', de: 'Schleimball', fr: 'Boule de slime',
+    es: 'Bola de slime', pl: 'Kulka śluzu', pt: 'Bola de Slime', it: 'Palla di slime',
+    zh: '粘液球', ja: 'スライムボール', ko: '슬라임 볼'
+  },
+  blaze_rod: {
+    ru: 'Огненный стержень', uk: 'Вогняний стрижень', en: 'Blaze Rod', de: 'Lohenstab', fr: 'Bâton de blaze',
+    es: 'Vara de blaze', pl: 'Pałeczka ognistego', pt: 'Bastão de Blaze', it: 'Verga di blaze',
+    zh: '烈焰棒', ja: 'ブレイズロッド', ko: '블레이즈 막대'
+  },
+  bamboo: {
+    ru: 'Бамбук', uk: 'Бамбук', en: 'Bamboo', de: 'Bambus', fr: 'Bambou',
+    es: 'Bambú', pl: 'Bambus', pt: 'Bambu', it: 'Bambù',
+    zh: '竹子', ja: '竹', ko: '대나무'
+  },
+  bamboo_block: {
+    ru: 'Блок бамбука', uk: 'Блок бамбука', en: 'Block of Bamboo', de: 'Bambusblock', fr: 'Bloc de bambou',
+    es: 'Bloque de bambú', pl: 'Blok bambusa', pt: 'Bloco de Bambu', it: 'Blocco di bambù',
+    zh: '竹块', ja: '竹ブロック', ko: '대나무 블록'
+  },
+  brown_mushroom: {
+    ru: 'Коричневый гриб', uk: 'Коричневий гриб', en: 'Brown Mushroom', de: 'Brauner Pilz', fr: 'Champignon brun',
+    es: 'Seta marrón', pl: 'Brązowy grzyb', pt: 'Cogumelo Marrom', it: 'Fungo marrone',
+    zh: '棕色蘑菇', ja: '茶色のキノコ', ko: '갈색 버섯'
+  },
+  carrot: {
+    ru: 'Морковь', uk: 'Морква', en: 'Carrot', de: 'Karotte', fr: 'Carotte',
+    es: 'Zanahoria', pl: 'Marchewka', pt: 'Cenoura', it: 'Carota',
+    zh: '胡萝卜', ja: 'ニンジン', ko: '당근'
+  },
+  dragons_breath: {
+    ru: 'Дыхание дракона', uk: 'Подих дракона', en: "Dragon's Breath", de: 'Drachenatem', fr: 'Souffle de dragon',
+    es: 'Aliento de dragón', pl: 'Smoczy oddech', pt: 'Bafo de Dragão', it: 'Soffio di drago',
+    zh: '龙息', ja: 'ドラゴンブレス', ko: '드래곤의 숨결'
+  },
+  echo_shard: {
+    ru: 'Осколок эха', uk: 'Уламок луни', en: 'Echo Shard', de: 'Echoscherbe', fr: 'Fragment d\'écho',
+    es: 'Fragmento de eco', pl: 'Odłamek echa', pt: 'Fragmento de Eco', it: 'Frammento d\'eco',
+    zh: '回响碎片', ja: 'エコーの破片', ko: '에코 파편'
+  },
+  glass: {
+    ru: 'Стекло', uk: 'Скло', en: 'Glass', de: 'Glas', fr: 'Verre',
+    es: 'Vidrio', pl: 'Szkło', pt: 'Vidro', it: 'Vetro',
+    zh: '玻璃', ja: 'ガラス', ko: '유리'
+  },
+  glass_pane: {
+    ru: 'Стеклянная панель', uk: 'Скляна панель', en: 'Glass Pane', de: 'Glasscheibe', fr: 'Vitre',
+    es: 'Panel de vidrio', pl: 'Szklana szyba', pt: 'Painel de Vidro', it: 'Pannello di vetro',
+    zh: '玻璃板', ja: 'ガラス板', ko: '유리판'
+  },
+  glowstone_block: {
+    ru: 'Светящийся камень', uk: 'Світловий камінь', en: 'Glowstone', de: 'Leuchstein', fr: 'Pierre lumineuse',
+    es: 'Piedra luminosa', pl: 'Jasnokamień', pt: 'Pedra Luminosa', it: 'Pietra luminosa',
+    zh: '荧石', ja: 'グロウストーン', ko: '발광석'
+  },
+  gold_block: {
+    ru: 'Блок золота', uk: 'Блок золота', en: 'Block of Gold', de: 'Goldblock', fr: 'Bloc d\'or',
+    es: 'Bloque de oro', pl: 'Blok złota', pt: 'Bloco de Ouro', it: 'Blocco d\'oro',
+    zh: '金块', ja: '金ブロック', ko: '금 블록'
+  },
+  gold_ingot: {
+    ru: 'Золотой слиток', uk: 'Золотий зливок', en: 'Gold Ingot', de: 'Goldbarren', fr: 'Lingot d\'or',
+    es: 'Lingote de oro', pl: 'Złoty sztabka', pt: 'Lingote de Ouro', it: 'Lingotto d\'oro',
+    zh: '金锭', ja: '金インゴット', ko: '금 주괴'
+  },
+  gold_nugget: {
+    ru: 'Золотой самородок', uk: 'Золотий самородок', en: 'Gold Nugget', de: 'Goldnugget', fr: 'Pépite d\'or',
+    es: 'Pepita de oro', pl: 'Złoty samorodek', pt: 'Pepita de Ouro', it: 'Pepita d\'oro',
+    zh: '金粒', ja: '金塊', ko: '금 조각'
+  },
+  lever: {
+    ru: 'Рычаг', uk: 'Важіль', en: 'Lever', de: 'Hebel', fr: 'Levier',
+    es: 'Palanca', pl: 'Dźwignia', pt: 'Alavanca', it: 'Leva',
+    zh: '拉杆', ja: 'レバー', ko: '레버'
+  },
+  lingering_water_bottle: {
+    ru: 'Оседающая бутылочка воды', uk: 'Оседаюча пляшка води', en: 'Lingering Water Bottle', de: 'Verweilende Wasserflasche', fr: 'Fiole d\'eau persistante',
+    es: 'Frasco de agua persistente', pl: 'Stojąca butelka wody', pt: 'Frasco de Água Persistente', it: 'Ampolla d\'acqua indugiante',
+    zh: '滞留水瓶', ja: '残留水入り瓶', ko: '잔류 물병'
+  },
+  melon_block: {
+    ru: 'Арбуз', uk: 'Кавун', en: 'Melon', de: 'Melone', fr: 'Pastèque',
+    es: 'Sandía', pl: 'Arbuz', pt: 'Melancia', it: 'Anguria',
+    zh: '西瓜', ja: 'スイカ', ko: '수박'
+  },
+  melon_seeds: {
+    ru: 'Семена арбуза', uk: 'Насіння кавуна', en: 'Melon Seeds', de: 'Melonensamen', fr: 'Graines de pastèque',
+    es: 'Semillas de sandía', pl: 'Nasiona arbuza', pt: 'Sementes de Melancia', it: 'Semi di anguria',
+    zh: '西瓜种子', ja: 'スイカの種', ko: '수박 씨앗'
+  },
+  melon_slice: {
+    ru: 'Ломтик арбуза', uk: 'Скибка кавуна', en: 'Melon Slice', de: 'Melonenscheibe', fr: 'Tranche de pastèque',
+    es: 'Rodaja de sandía', pl: 'Plaster arbuza', pt: 'Fatia de Melancia', it: 'Fetta d\'anguria',
+    zh: '西瓜片', ja: 'スイカの薄切り', ko: '수박 조각'
+  },
+  nether_wart_block: {
+    ru: 'Блок незерского нароста', uk: 'Блок незерського нарости', en: 'Nether Wart Block', de: 'Netherwarzenblock', fr: 'Bloc de verrues du Nether',
+    es: 'Bloque de verruga del Nether', pl: 'Blok brodawek z Netheru', pt: 'Bloco de Fungo do Nether', it: 'Blocco di verruche del Nether',
+    zh: '下界疣块', ja: 'ネザーウォートブロック', ko: '네더 와트 블록'
+  },
+  paper: {
+    ru: 'Бумага', uk: 'Папір', en: 'Paper', de: 'Papier', fr: 'Papier',
+    es: 'Papel', pl: 'Papier', pt: 'Papel', it: 'Carta',
+    zh: '纸', ja: '紙', ko: '종이'
+  },
+  redstone_block: {
+    ru: 'Блок редстоуна', uk: 'Блок редстоуну', en: 'Block of Redstone', de: 'Redstone-Block', fr: 'Bloc de redstone',
+    es: 'Bloque de redstone', pl: 'Blok czerwienitów', pt: 'Bloco de Redstone', it: 'Blocco di redstone',
+    zh: '红石块', ja: 'レッドストーンブロック', ko: '레드스톤 블록'
+  },
+  redstone_torch: {
+    ru: 'Редстоуновый факел', uk: 'Редстоуновий смолоскип', en: 'Redstone Torch', de: 'Redstone-Fackel', fr: 'Torche de redstone',
+    es: 'Antorcha de redstone', pl: 'Pochodnia z czerwienitów', pt: 'Tocha de Redstone', it: 'Torcia di redstone',
+    zh: '红石火把', ja: 'レッドストーントーチ', ko: '레드스톤 횃불'
+  },
+  sculk_catalyst: {
+    ru: 'Катализатор sculk', uk: 'Каталізатор sculk', en: 'Sculk Catalyst', de: 'Sculk-Katalysator', fr: 'Catalyseur sculk',
+    es: 'Catalizador de sculk', pl: 'Katalizator sculk', pt: 'Catalisador de Sculk', it: 'Catalizzatore sculk',
+    zh: '幽匿催发体', ja: 'スカルクカタリスト', ko: '스컬크 촉매'
+  },
+  splash_water_bottle: {
+    ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшка води', en: 'Splash Water Bottle', de: 'Spritzwasserflasche', fr: 'Fiole d\'eau explosive',
+    es: 'Frasco de agua arrojadizo', pl: 'Eksplodująca butelka wody', pt: 'Frasco de Água para Arremesso', it: 'Ampolla d\'acqua esplosiva',
+    zh: '喷溅水瓶', ja: 'スプラッシュ水入り瓶', ko: '투척용 물병'
+  },
+  stick: {
+    ru: 'Палка', uk: 'Палиця', en: 'Stick', de: 'Stock', fr: 'Bâton',
+    es: 'Palo', pl: 'Kij', pt: 'Graveto', it: 'Bastone',
+    zh: '木棍', ja: '棒', ko: '막대기'
+  },
+  stone_bricks: {
+    ru: 'Каменный кирпич', uk: 'Кам\'яна цегла', en: 'Stone Bricks', de: 'Steinziegel', fr: 'Briques de pierre',
+    es: 'Ladrillos de piedra', pl: 'Kamienne cegły', pt: 'Tijolos de Pedra', it: 'Mattoni di pietra',
+    zh: '石砖', ja: '石レンガ', ko: '돌 벽돌'
+  },
+  string: {
+    ru: 'Нить', uk: 'Нитка', en: 'String', de: 'Faden', fr: 'Ficelle',
+    es: 'Hilo', pl: 'Sznurek', pt: 'Fio', it: 'Filo',
+    zh: '线', ja: '糸', ko: '실'
+  },
+  sugar_cane: {
+    ru: 'Сахарный тростник', uk: 'Цукрова тростина', en: 'Sugar Cane', de: 'Zuckerrohr', fr: 'Canne à sucre',
+    es: 'Caña de azúcar', pl: 'Trzcina cukrowa', pt: 'Cana de Açúcar', it: 'Canna da zucchero',
+    zh: '甘蔗', ja: 'サトウキビ', ko: '사탕수수'
+  },
+  turtle_scute: {
+    ru: 'Черепаховый щиток', uk: 'Черепаховий щиток', en: 'Turtle Scute', de: 'Schildkrötenschuppe', fr: 'Écaille de tortue',
+    es: 'Escama de tortuga', pl: 'Łuska żółwia', pt: 'Escama de Tartaruga', it: 'Scaglia di tartaruga',
+    zh: '海龟鳞片', ja: 'カメのウロコ', ko: '거북 비늘'
+  },
+  white_wool: {
+    ru: 'Белая шерсть', uk: 'Біла вовна', en: 'White Wool', de: 'Weiße Wolle', fr: 'Laine blanche',
+    es: 'Lana blanca', pl: 'Biała wełna', pt: 'Lã Branca', it: 'Lana bianca',
+    zh: '白色羊毛', ja: '白色の羊毛', ko: '흰색 양털'
+  },
+  wind_charge: {
+    ru: 'Заряд ветра', uk: 'Заряд вітру', en: 'Wind Charge', de: 'Windladung', fr: 'Charge de vent',
+    es: 'Carga de viento', pl: 'Ładunek wiatru', pt: 'Carga de Vento', it: 'Carica di vento',
+    zh: '风弹', ja: 'ウィンドチャージ', ko: '바람 충전'
+  },
+  potion_fire_resistance: {
+    ru: 'Зелье огнестойкости', uk: 'Зілля вогнестійкості', en: 'Potion of Fire Resistance', de: 'Trank der Feuerfestigkeit', fr: 'Potion de résistance au feu',
+    es: 'Poción de resistencia al fuego', pl: 'Mikstura odporności na ogień', pt: 'Poção de Resistência ao Fogo', it: 'Pozione di resistenza al fuoco',
+    zh: '抗火药水', ja: '耐火のポーション', ko: '화염 저항의 물약'
+  },
+  potion_harming: {
+    ru: 'Зелье вреда', uk: 'Зілля шкоди', en: 'Potion of Harming', de: 'Trank der Verletzung', fr: 'Potion de dommages',
+    es: 'Poción de daño', pl: 'Mikstura obrażeń', pt: 'Poção de Dano', it: 'Pozione di danno',
+    zh: '伤害药水', ja: '即時ダメージのポーション', ko: '피해의 물약'
+  },
+  potion_healing: {
+    ru: 'Зелье лечения', uk: 'Зілля лікування', en: 'Potion of Healing', de: 'Heiltrank', fr: 'Potion de soin',
+    es: 'Poción de curación', pl: 'Mikstura leczenia', pt: 'Poção de Cura', it: 'Pozione di cura',
+    zh: '治疗药水', ja: '即時回復のポーション', ko: '치유의 물약'
+  },
+  potion_infestation: {
+    ru: 'Зелье заражения', uk: 'Зілля зараження', en: 'Potion of Infestation', de: 'Trank des Befalls', fr: 'Potion d\'infestation',
+    es: 'Poción de infestación', pl: 'Mikstura zarażenia', pt: 'Poção de Infestação', it: 'Pozione d\'infestazione',
+    zh: '虫附药水', ja: '侵食のポーション', ko: '감염의 물약'
+  },
+  potion_invisibility: {
+    ru: 'Зелье невидимости', uk: 'Зілля невидимості', en: 'Potion of Invisibility', de: 'Trank der Unsichtbarkeit', fr: 'Potion d\'invisibilité',
+    es: 'Poción de invisibilidad', pl: 'Mikstura niewidzialności', pt: 'Poção de Invisibilidade', it: 'Pozione di invisibilità',
+    zh: '隐身药水', ja: '透明化のポーション', ko: '투명화의 물약'
+  },
+  potion_leaping: {
+    ru: 'Зелье прыгучести', uk: 'Зілля стрибкучості', en: 'Potion of Leaping', de: 'Trank des Springens', fr: 'Potion de saut',
+    es: 'Poción de salto', pl: 'Mikstura skoku', pt: 'Poção de Salto', it: 'Pozione di balzo',
+    zh: '跳跃药水', ja: 'ジャンプ強化のポーション', ko: '도약의 물약'
+  },
+  potion_night_vision: {
+    ru: 'Зелье ночного зрения', uk: 'Зілля нічного бачення', en: 'Potion of Night Vision', de: 'Trank der Nachtsicht', fr: 'Potion de vision nocturne',
+    es: 'Poción de visión nocturna', pl: 'Mikstura widzenia w nocy', pt: 'Poção de Visão Noturna', it: 'Pozione di visione notturna',
+    zh: '夜视药水', ja: '暗視のポーション', ko: '야간 투시의 물약'
+  },
+  potion_oozing: {
+    ru: 'Зелье просачивания', uk: 'Зілля просочення', en: 'Potion of Oozing', de: 'Trank des Schleimens', fr: 'Potion de suintement',
+    es: 'Poción de exudación', pl: 'Mikstura sączenia', pt: 'Poção de Escorrimento', it: 'Pozione di essudazione',
+    zh: '渗出药水', ja: '染み出しのポーション', ko: '삼출의 물약'
+  },
+  potion_poison: {
+    ru: 'Зелье яда', uk: 'Зілля отрути', en: 'Potion of Poison', de: 'Gifttrank', fr: 'Potion de poison',
+    es: 'Poción de veneno', pl: 'Mikstura trucizny', pt: 'Poção de Veneno', it: 'Pozione di veleno',
+    zh: '毒药水', ja: '毒のポーション', ko: '독의 물약'
+  },
+  potion_regeneration: {
+    ru: 'Зелье регенерации', uk: 'Зілля регенерації', en: 'Potion of Regeneration', de: 'Trank der Regeneration', fr: 'Potion de régénération',
+    es: 'Poción de regeneración', pl: 'Mikstura regeneracji', pt: 'Poção de Regeneração', it: 'Pozione di rigenerazione',
+    zh: '再生药水', ja: '再生のポーション', ko: '재생의 물약'
+  },
+  potion_slow_falling: {
+    ru: 'Зелье медленного падения', uk: 'Зілля повільного падіння', en: 'Potion of Slow Falling', de: 'Trank des sanften Falls', fr: 'Potion de chute lente',
+    es: 'Poción de caída lenta', pl: 'Mikstura powolnego opadania', pt: 'Poção de Queda Lenta', it: 'Pozione di caduta lenta',
+    zh: '缓降药水', ja: '低速落下のポーション', ko: '천천히 내려앉기의 물약'
+  },
+  potion_slowness: {
+    ru: 'Зелье замедления', uk: 'Зілля сповільнення', en: 'Potion of Slowness', de: 'Trank der Langsamkeit', fr: 'Potion de lenteur',
+    es: 'Poción de lentitud', pl: 'Mikstura spowolnienia', pt: 'Poção de Lentidão', it: 'Pozione di lentezza',
+    zh: '迟缓药水', ja: '移動速度低下のポーション', ko: '이동 속도 저하의 물약'
+  },
+  potion_strength: {
+    ru: 'Зелье силы', uk: 'Зілля сили', en: 'Potion of Strength', de: 'Trank der Stärke', fr: 'Potion de force',
+    es: 'Poción de fuerza', pl: 'Mikstura siły', pt: 'Poção de Força', it: 'Pozione di forza',
+    zh: '力量药水', ja: '力のポーション', ko: '힘의 물약'
+  },
+  potion_swiftness: {
+    ru: 'Зелье скорости', uk: 'Зілля швидкості', en: 'Potion of Swiftness', de: 'Trank der Schnelligkeit', fr: 'Potion de rapidité',
+    es: 'Poción de velocidad', pl: 'Mikstura szybkości', pt: 'Poção de Velocidade', it: 'Pozione di velocità',
+    zh: '迅捷药水', ja: '移動速度上昇のポーション', ko: '이동 속도 증가의 물약'
+  },
+  potion_turtle_master: {
+    ru: 'Зелье повелителя черепах', uk: 'Зілля повелителя черепах', en: 'Potion of the Turtle Master', de: 'Trank des Schildkrötenmeister', fr: 'Potion du maître tortue',
+    es: 'Poción del maestro tortuga', pl: 'Mikstura mistrza żółwi', pt: 'Poção do Mestre das Tartarugas', it: 'Pozione del maestro tartaruga',
+    zh: '神龟药水', ja: '亀の達人のポーション', ko: '거북 명인의 물약'
+  },
+  potion_water_breathing: {
+    ru: 'Зелье водного дыхания', uk: 'Зілля дихання під водою', en: 'Potion of Water Breathing', de: 'Trank der Wasseratmung', fr: 'Potion de respiration aquatique',
+    es: 'Poción de respiración acuática', pl: 'Mikstura oddychania pod wodą', pt: 'Poção de Respiração Subaquática', it: 'Pozione di respirazione acquatica',
+    zh: '水下呼吸药水', ja: '水中呼吸のポーション', ko: '수중 호흡의 물약'
+  },
+  potion_weakness: {
+    ru: 'Зелье слабости', uk: 'Зілля слабкості', en: 'Potion of Weakness', de: 'Trank der Schwäche', fr: 'Potion de faiblesse',
+    es: 'Poción de debilidad', pl: 'Mikstura słabości', pt: 'Poção de Fraqueza', it: 'Pozione di debolezza',
+    zh: '虚弱药水', ja: '弱体化のポーション', ko: '약화의 물약'
+  },
+  potion_weaving: {
+    ru: 'Зелье плетения', uk: 'Зілля плетіння', en: 'Potion of Weaving', de: 'Trank des Webens', fr: 'Potion de tissage',
+    es: 'Poción de tejido', pl: 'Mikstura tkania', pt: 'Poção de Tecelagem', it: 'Pozione di tessitura',
+    zh: '织网药水', ja: '製網のポーション', ko: '직조의 물약'
+  },
+  potion_wind_charging: {
+    ru: 'Зелье ветряного заряда', uk: 'Зілля вітрового заряду', en: 'Potion of Wind Charging', de: 'Trank der Windaufladung', fr: 'Potion de charge de vent',
+    es: 'Poción de carga de viento', pl: 'Mikstura ładowania wiatrem', pt: 'Poção de Carga de Vento', it: 'Pozione di carica del vento',
+    zh: '风力充能药水', ja: 'ウィンドチャージのポーション', ko: '바람 충전의 물약'
   }
 };
 
