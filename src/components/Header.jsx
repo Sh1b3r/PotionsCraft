@@ -8,6 +8,7 @@ export default function Header({
   onToggleTheme,
   onOpenEasterEgg,
   onOpenAchievements,
+  onOpenDonate,
 }) {
   const { t } = useI18n();
   const isDarkActive = theme ? theme === 'dark' || theme === 'sculk' : Boolean(isDark);
@@ -47,14 +48,16 @@ export default function Header({
       </div>
 
       <div className="header-right-controls">
-        <a
-          href="https://www.privat24.ua/send/k853c"
+        <button
+          type="button"
           className="header-donate-link"
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={() => {
+            playButtonClickSound();
+            if (onOpenDonate) onOpenDonate();
+          }}
         >
           {t('donate')}
-        </a>
+        </button>
         <button
           type="button"
           className="mc-header-achievements-btn"

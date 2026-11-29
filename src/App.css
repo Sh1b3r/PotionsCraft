@@ -4930,3 +4930,181 @@ body.light-theme .mc-pocket-split>input {
   color: #54dfcd;
   transform: translateY(1px);
 }
+
+/* =========================================
+   Minecraft Donate Modal
+   ========================================= */
+.mc-donate-window {
+  max-width: 680px;
+  height: auto;
+  max-height: 88vh;
+}
+
+.mc-donate-heart-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mc-donate-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mc-donate-subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 2px solid #000000;
+}
+
+.mc-donate-window.light-theme .mc-donate-subtitle {
+  background: #b5b5b5;
+  box-shadow: inset 2px 2px 0 #7b7b7b, inset -2px -2px 0 #e6e6e6;
+  color: #1f1f1f;
+}
+
+.mc-donate-window.dark-theme .mc-donate-subtitle {
+  background: #1e1e1e;
+  box-shadow: inset 2px 2px 0 #0d0d0d, inset -2px -2px 0 #3f3f3f;
+  color: #e0e0e0;
+}
+
+.mc-donate-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .mc-donate-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mc-donate-option-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid #000000;
+  border-radius: 0;
+}
+
+.mc-donate-window.light-theme .mc-donate-option-card {
+  background: #d0d0d0;
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #7a7a7a;
+  color: #1f1f1f;
+}
+
+.mc-donate-window.dark-theme .mc-donate-option-card {
+  background: #2b2b2b;
+  box-shadow: inset 2px 2px 0 #4a4a4a, inset -2px -2px 0 #141414;
+  color: #f0f0f0;
+}
+
+.mc-donate-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-donate-opt-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mc-donate-opt-badge {
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 2px solid #000000;
+  white-space: nowrap;
+}
+
+.mc-donate-window.light-theme .mc-donate-opt-badge {
+  background: #b5b5b5;
+  color: #2a2a2a;
+}
+
+.mc-donate-window.dark-theme .mc-donate-opt-badge {
+  background: #1a1a1a;
+  color: #d6d6d6;
+}
+
+.mc-donate-opt-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.mc-donate-opt-title {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.mc-donate-opt-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.mc-donate-opt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-family: 'Minecraft', monospace, sans-serif;
+  font-size: 12px;
+  text-decoration: none;
+  border: 2px solid #000000;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.mc-donate-window.light-theme .mc-donate-opt-btn {
+  background-color: #c6c6c6;
+  background-image: linear-gradient(180deg, #dbdbdb 0%, #b8b8b8 100%);
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #555555;
+  color: #2a2a2a;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.mc-donate-window.light-theme .mc-donate-opt-btn:hover {
+  background-color: #d6d6d6;
+  background-image: linear-gradient(180deg, #e8e8e8 0%, #c4c4c4 100%);
+  color: #ffffa0;
+  text-shadow: 1px 1px 0 #353314;
+}
+
+.mc-donate-window.dark-theme .mc-donate-opt-btn {
+  background-color: #3c3c3c;
+  background-image: linear-gradient(180deg, #4b4b4b 0%, #2f2f2f 100%);
+  box-shadow: inset 2px 2px 0 #666666, inset -2px -2px 0 #171717;
+  color: #f0f0f0;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.mc-donate-window.dark-theme .mc-donate-opt-btn:hover {
+  background-color: #4a4a4a;
+  background-image: linear-gradient(180deg, #5a5a5a 0%, #3a3a3a 100%);
+  color: #ffffa0;
+}
+
+.mc-donate-opt-btn:active {
+  transform: translateY(1px);
+}
+
+.mc-donate-footer {
+  text-align: center;
+  font-size: 12px;
+  padding-top: 4px;
+  opacity: 0.9;
+}

@@ -8,6 +8,7 @@ import PotionSearch from './components/PotionSearch';
 import BaseModifiersTable from './components/BaseModifiersTable';
 import MinecraftStationWidget from './components/MinecraftStationWidget';
 import AchievementsModal from './components/AchievementsModal';
+import DonateModal from './components/DonateModal';
 import { POTIONS_DATA } from './data/potionsData';
 import { useI18n } from './i18n';
 import './App.css';
@@ -42,6 +43,7 @@ export default function App() {
   // Modals
   const [activeEasterEgg, setActiveEasterEgg] = useState(null);
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
+  const [isDonateOpen, setIsDonateOpen] = useState(false);
 
   const logoDaySrc = '/logo_light.svg';
   const logoSculkSrc = '/logo_dark.svg';
@@ -216,6 +218,7 @@ export default function App() {
           onToggleTheme={handleToggleTheme}
           onOpenEasterEgg={handleOpenEasterEgg}
           onOpenAchievements={() => setIsAchievementsOpen(true)}
+          onOpenDonate={() => setIsDonateOpen(true)}
         />
 
         {/* Main Body Container */}
@@ -329,6 +332,12 @@ export default function App() {
         <AchievementsModal
           isOpen={isAchievementsOpen}
           onClose={() => setIsAchievementsOpen(false)}
+          isDark={isDark}
+        />
+
+        <DonateModal
+          isOpen={isDonateOpen}
+          onClose={() => setIsDonateOpen(false)}
           isDark={isDark}
         />
       </div>
