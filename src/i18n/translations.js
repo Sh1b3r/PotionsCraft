@@ -1631,9 +1631,9 @@ export const ITEM_NAMES = {
     zh: '拉杆', ja: 'レバー', ko: '레버'
   },
   lingering_water_bottle: {
-    ru: 'Оседающая бутылочка воды', uk: 'Оседаюча пляшка води', en: 'Lingering Water Bottle', de: 'Verweilende Wasserflasche', fr: 'Fiole d\'eau persistante',
-    es: 'Frasco de agua persistente', pl: 'Stojąca butelka wody', pt: 'Frasco de Água Persistente', it: 'Ampolla d\'acqua indugiante',
-    zh: '滞留水瓶', ja: '残留水入り瓶', ko: '잔류 물병'
+    ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche', fr: "Fiole d'eau",
+    es: 'Botella con agua', pl: 'Butelka wody', pt: 'Frasco de Água', it: "Ampolla d'acqua",
+    zh: '水瓶', ja: '水入り瓶', ko: '물병'
   },
   melon_block: {
     ru: 'Арбуз', uk: 'Кавун', en: 'Melon', de: 'Melone', fr: 'Pastèque',
@@ -1701,7 +1701,7 @@ export const ITEM_NAMES = {
     zh: '甘蔗', ja: 'サトウキビ', ko: '사탕수수'
   },
   turtle_scute: {
-    ru: 'Черепаховый щиток', uk: 'Черепаховий щиток', en: 'Turtle Scute', de: 'Schildkrötenschuppe', fr: 'Écaille de tortue',
+    ru: 'Щиток черепахи', uk: 'Щиток черепахи', en: 'Turtle Scute', de: 'Schildkrötenschuppe', fr: 'Écaille de tortue',
     es: 'Escama de tortuga', pl: 'Łuska żółwia', pt: 'Escama de Tartaruga', it: 'Scaglia di tartaruga',
     zh: '海龟鳞片', ja: 'カメのウロコ', ko: '거북 비늘'
   },
