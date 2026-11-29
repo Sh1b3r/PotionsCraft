@@ -129,7 +129,7 @@ export function I18nProvider({ children }) {
                         POTIONS_LOCALIZED[variant.catalogId]?.uk;
 
       if (variant.isBase) {
-        if (variant.potionId === 'water_bottle') {
+        if (variant.potionId === 'water_bottle' || variant.potionId === 'splash_water_bottle' || variant.potionId === 'lingering_water_bottle') {
           const waterBottleTranslations = {
             regular: {
               ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche',
