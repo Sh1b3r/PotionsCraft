@@ -59,7 +59,7 @@ const sameStack = (a, b) => !!a && !!b && a.itemId === b.itemId &&
   ['isExtended', 'isLevel2', 'isSplash', 'isLingering'].every(key => !!a[key] === !!b[key]);
 
 export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
-  const { t, getItemName, getPotion, getVariantName } = useI18n();
+  const { t, lang, getItemName, getPotion, getVariantName } = useI18n();
   const mobile = useMobileStation();
   const [pocketOpen, setPocketOpen] = useState(false);
   const [pocketSettings, setPocketSettings] = usePocketSettings();
@@ -127,12 +127,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     heldItemRef.current = null;
     setHeldItem(null);
     addToast({
-      name: 'Припаси поповнено',
-      customTitle: 'Інвентар оновлено!',
+      name: t('station_restock_toast_desc'),
+      customTitle: t('station_restock_toast_title'),
       sprite: '/items/blaze_powder.png',
       timestamp: Date.now()
     });
-  }, [addToast]);
+  }, [addToast, t]);
 
   // Refs to always access freshest state inside timer, drag & click handlers
   const inventoryRef = useRef(inventory);
@@ -319,31 +319,31 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     for (const id of recipe.grid) {
       if (!id) { nextGrid.push(null); continue; }
       const source = [oldGrid, nextInventory].find(items => items.some(item => item?.itemId === id));
-      if (!source) { setPocketMessage('Бракує матеріалів для цього рецепта.'); return false; }
+      if (!source) { setPocketMessage(t('pocket_msg_no_materials')); return false; }
       const index = source.findIndex(item => item?.itemId === id);
       nextGrid.push({ ...source[index], count: 1 });
       source[index] = source[index].count > 1 ? { ...source[index], count: source[index].count - 1 } : null;
     }
     for (const item of oldGrid) if (item && addToArray(nextInventory, item)) {
-      setPocketMessage('Звільніть місце в інвентарі для предметів із сітки.'); return false;
+      setPocketMessage(t('pocket_msg_free_space')); return false;
     }
     inventoryRef.current = nextInventory; setInventory(nextInventory);
     craftingGridRef.current = nextGrid; setCraftingGrid(nextGrid);
     activePocketRecipe.current = recipe;
-    pocket.clear(); setPocketMessage('Рецепт заповнено. Торкніться результату.');
+    pocket.clear(); setPocketMessage(t('pocket_msg_filled'));
     return true;
   };
   const craftPocket = () => {
     const output = checkCraftingRecipe(craftingGridRef.current);
     if (!output) return false;
-    if (insertInventory(output, undefined, false)) { setPocketMessage('Інвентар заповнений.'); return false; }
+    if (insertInventory(output, undefined, false)) { setPocketMessage(t('pocket_msg_inv_full')); return false; }
     insertInventory(output);
     const next = craftingGridRef.current.map(item => item && item.count > 1 ? { ...item, count: item.count - 1 } : null);
     craftingGridRef.current = next; setCraftingGrid(next);
     const recipe = activePocketRecipe.current;
     if (recipe && !next.some(Boolean)) fillPocketRecipe(recipe);
     pocket.clear(); playCraftSuccessSound();
-    setPocketMessage(output.name + ' — додано в інвентар.');
+    setPocketMessage(t('pocket_msg_added', { name: getItemName(output.itemId || output.id) || output.name }));
     return true;
   };
   const clearPocketGrid = () => {
@@ -352,7 +352,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     inventoryRef.current = nextInventory; setInventory(nextInventory);
     craftingGridRef.current = nextGrid; setCraftingGrid(nextGrid);
     activePocketRecipe.current = null; pocket.clear();
-    setPocketMessage(nextGrid.some(Boolean) ? 'Інвентар заповнений. Решта предметів залишилась у сітці.' : 'Предмети повернуто в інвентар.');
+    setPocketMessage(nextGrid.some(Boolean) ? t('pocket_msg_inv_full_partial') : t('pocket_msg_returned'));
   };
   const handleCraftOutputClick = event => {
     event?.preventDefault?.();
@@ -1026,12 +1026,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           } catch { }
           awardedAchievement = true;
           addToast({
-            name: 'Місцева броварня',
+            name: t('ach_local_brewery_title'),
             catalogId: brewed.catalogId,
             fromCard,
             timestamp: Date.now(),
             sprite: '/items/advancements_book.png',
-            customTitle: 'Досягнення отримано!',
+            customTitle: t('toast_achievement_unlocked'),
             isAchievement: true,
             potions: groupedPotions,
             allPotions: allPotionsList
@@ -1059,12 +1059,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           } catch { }
           awardedAchievement = true;
           addToast({
-            name: 'Майстер зілля',
+            name: t('ach_master_alchemist_title'),
             catalogId: brewed.catalogId,
             fromCard,
             timestamp: Date.now() + 1,
             sprite: '/items/advancements_book.png',
-            customTitle: 'Досягнення отримано!',
+            customTitle: t('toast_achievement_unlocked'),
             isAchievement: true,
             potions: groupedPotions,
             allPotions: allPotionsList
@@ -1108,12 +1108,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
             } catch { }
             awardedAchievement = true;
             addToast({
-              name: 'Істинний зіллєвар',
+              name: t('ach_true_alchemist_title'),
               catalogId: brewed.catalogId,
               fromCard: false,
               timestamp: Date.now() + 2,
               sprite: '/items/advancements_book.png',
-              customTitle: 'Легендарне досягнення здобуто!',
+              customTitle: t('toast_legendary_unlocked'),
               isAchievement: true,
               potions: groupedPotions,
               allPotions: allPotionsList
@@ -1162,12 +1162,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           } catch { }
           awardedAchievement = true;
           addToast({
-            name: 'Володар зіллєваріння',
+            name: t('ach_potion_overlord_title'),
             catalogId: 'potion_overlord',
             fromCard,
             timestamp: Date.now() + 3,
             sprite: '/items/advancements_book.png',
-            customTitle: 'Гранд-досягнення здобуто!',
+            customTitle: t('toast_grand_unlocked'),
             isAchievement: true,
             potions: groupedPotions,
             allPotions: allPotionsList
@@ -1177,12 +1177,12 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
         // 5. Regular brew title if no achievements were unlocked during this brew
         if (!awardedAchievement) {
           addToast({
-            name: brewed.name,
+            name: getItemName(brewed.itemId) || brewed.name,
             catalogId: brewed.catalogId,
             fromCard,
             timestamp: Date.now(),
             sprite,
-            customTitle: 'Досягнення отримано!',
+            customTitle: t('toast_achievement_unlocked'),
             isAchievement: true,
             potions: groupedPotions,
             allPotions: allPotionsList
@@ -1301,8 +1301,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     (slotType, index, item) => {
       if (slotType === 'fuel-gauge') {
         return {
-          title: 'Паливо варильної стійки',
-          lore: `§eЗалишилося зарядів: ${fuelChargesRef.current} / 20\n§71 вогняний порошок = 20 варінь\n§8(1 заряд витрачається після приготування зілля)`
+          title: t('station_fuel_tooltip_title'),
+          lore: `§e${t('station_fuel_charges', { count: fuelChargesRef.current })}\n§7${t('station_fuel_ratio')}\n§8${t('station_fuel_note')}`
         };
       }
 
@@ -1466,7 +1466,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
       ) : (
         <img
           src="/mc_blaze_watermark.png"
-          alt="Вогняний порошок"
+          alt={getItemName('blaze_powder')}
           className="mc-fuel-blaze-watermark"
         />
       )}
@@ -1503,7 +1503,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     <div
       className={`mc-brewing-arrow-wrapper ${isBrewing ? 'is-brewing' : ''}`}
       role="progressbar"
-      aria-label="Прогрес варіння"
+      aria-label={t('station_brewing_progress')}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={isBrewing ? Math.floor(brewingProgress) : 0}
@@ -1564,13 +1564,13 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           }} /> : <>
           <div className="mc-workbench-viewport-scaler">
             <div className="mc-workbench-layout">
-              <aside className="mc-workstation-info mc-station-sidebar mc-station-brewing-info" aria-label="Стан варильної стійки" lang="uk">
-                <h3>Ва&shy;рін&shy;ня</h3>
-                <div className="mc-workstation-info-title">{isBrewing ? `Варіння · ${Math.ceil(20 * (1 - brewingProgress / 100))} с` : 'Очі\u00ADку\u00ADван\u00ADня'}</div>
-                <dl><div><dt>Па&shy;ли&shy;во</dt><dd>{fuelCharges} / 20</dd></div><div><dt>Пля&shy;шеч&shy;ки</dt><dd>{brewingBottles.filter(Boolean).length} / 3</dd></div></dl>
-                <p>{brewingIngredient ? `Інгредієнт: ${brewingIngredient.name}` : 'Ін\u00ADгре\u00ADді\u00ADєнт ще не до\u00ADда\u00ADно.'}</p>
-                <h4>Як ва&shy;ри&shy;ти</h4>
-                <ol><li>Па&shy;ли&shy;во — вог&shy;ня&shy;ний по&shy;ро&shy;шок.</li><li>До трьох пля&shy;ше&shy;чок у ниж&shy;ні сло&shy;ти.</li><li>Ін&shy;гре&shy;ді&shy;єнт — звер&shy;ху. Час ва&shy;рін&shy;ня: 20 се&shy;кунд.</li></ol>
+              <aside className="mc-workstation-info mc-station-sidebar mc-station-brewing-info" aria-label={t('station_brewing_status')} lang={lang}>
+                <h3>{t('pocket_brewing_tab')}</h3>
+                <div className="mc-workstation-info-title">{isBrewing ? t('station_brewing_sec', { sec: Math.ceil(20 * (1 - brewingProgress / 100)) }) : t('station_waiting')}</div>
+                <dl><div><dt>{t('station_fuel_label')}</dt><dd>{fuelCharges} / 20</dd></div><div><dt>{t('station_bottles_label')}</dt><dd>{brewingBottles.filter(Boolean).length} / 3</dd></div></dl>
+                <p>{brewingIngredient ? t('station_ingredient_label', { name: getItemName(brewingIngredient.itemId || brewingIngredient.id) || brewingIngredient.name }) : t('station_no_ingredient')}</p>
+                <h4>{t('station_how_to_brew')}</h4>
+                <ol><li>{t('station_step_1')}</li><li>{t('station_step_2')}</li><li>{t('station_step_3')}</li></ol>
               </aside>
               <div
                 className="mc-brewing-workbench"
@@ -1581,7 +1581,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                 {containerReturns > 0 && <button type="button" className="mc-container-return" onClick={() => {
                   const remaining = insertInventory({ ...MINECRAFT_ITEMS.glass_bottle, itemId: 'glass_bottle', count: containerReturns });
                   setContainerReturns(remaining?.count || 0);
-                }}>Забрати порожні пляшечки: {containerReturns}</button>}
+                }}>{t('station_collect_empty_bottles', { count: containerReturns })}</button>}
                 {/* ==================== UPPER SECTION: BREWING (LEFT) & CRAFTING (RIGHT) ==================== */}
                 <div className="mc-top-workstation-row">
                   {/* 1. LEFT: Brewing Stand (Pixel-Perfect Authentic Minecraft GUI matching user reference) */}
@@ -1631,7 +1631,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                       <div className="mc-crafting-arrow-box">
                         <img
                           src="/mc_crafting_arrow.png"
-                          alt="Стрілка створення"
+                          alt={t('station_craft_arrow')}
                           className="mc-pixel-crafting-arrow"
                         />
                       </div>
@@ -1762,16 +1762,16 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
 
 
               </div>
-              <aside className="mc-workstation-info mc-station-sidebar mc-station-crafting-info" aria-label="Стан крафту" lang="uk">
-                <h3>Крафт</h3>
-                <div className="mc-workstation-info-title">{craftingOutput ? `${craftingOutput.name} × ${craftingOutput.count}` : 'Сіт\u00ADка 3 × 3'}</div>
+              <aside className="mc-workstation-info mc-station-sidebar mc-station-crafting-info" aria-label={t('station_crafting_status')} lang={lang}>
+                <h3>{t('pocket_crafting_tab')}</h3>
+                <div className="mc-workstation-info-title">{craftingOutput ? `${getItemName(craftingOutput.itemId || craftingOutput.id) || craftingOutput.name} × ${craftingOutput.count}` : t('station_grid_3x3')}</div>
                 <dl className="mc-station-shortcuts">
-                  <div><dt>ЛКМ</dt><dd>Клік — взя&shy;ти / по&shy;клас&shy;ти. Утри&shy;ман&shy;ня й про&shy;тяж&shy;ка — зі&shy;бра&shy;ти од&shy;на&shy;ко&shy;ві.</dd></div>
-                  <div><dt>ПКМ</dt><dd>Взя&shy;ти по&shy;ло&shy;ви&shy;ну / по&shy;клас&shy;ти 1. Про&shy;тяж&shy;ка — по 1 у слот.</dd></div>
-                  <div><dt>Под&shy;вій&shy;ний ЛКМ</dt><dd>Зі&shy;бра&shy;ти од&shy;на&shy;ко&shy;ві пред&shy;ме&shy;ти до пов&shy;ної стоп&shy;ки.</dd></div>
-                  <div><dt>Shift + клік</dt><dd>Швид&shy;ке пе&shy;ре&shy;не&shy;сен&shy;ня; на ре&shy;зуль&shy;та&shy;ті — крафт усіх.</dd></div>
-                  <div><dt>Кла&shy;ві&shy;ші 1–9</dt><dd>Швид&shy;кий об&shy;мін зі сло&shy;том хот&shy;ба&shy;ра.</dd></div>
-                  <div><dt>Q / Ctrl+Q</dt><dd>Ски&shy;ну&shy;ти 1 пред&shy;мет / усю стоп&shy;ку в ін&shy;вен&shy;тар.</dd></div>
+                  <div><dt>{t('station_lmb')}</dt><dd>{t('station_lmb_desc')}</dd></div>
+                  <div><dt>{t('station_rmb')}</dt><dd>{t('station_rmb_desc')}</dd></div>
+                  <div><dt>{t('station_dbl_lmb')}</dt><dd>{t('station_dbl_lmb_desc')}</dd></div>
+                  <div><dt>{t('station_shift_click')}</dt><dd>{t('station_shift_click_desc')}</dd></div>
+                  <div><dt>{t('station_keys_1_9')}</dt><dd>{t('station_keys_1_9_desc')}</dd></div>
+                  <div><dt>{t('station_key_q')}</dt><dd>{t('station_key_q_desc')}</dd></div>
                 </dl>
                 <div className="mc-station-sidebar-btns">
                   <button
@@ -1780,7 +1780,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                     disabled={!craftingGrid.some(Boolean)}
                     onClick={() => { returnHeld(); clearPocketGrid(); }}
                   >
-                    Очис&shy;ти&shy;ти сіт&shy;ку
+                    {t('pocket_clear_grid')}
                   </button>
                   <button
                     type="button"
@@ -1811,13 +1811,13 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                       hideTooltip();
                       playCraftSuccessSound();
                       addToast({
-                        name: 'Початковий набір предметів та варильну стійку відновлено',
-                        customTitle: 'Інвентар і стійку скинуто!'
+                        name: t('station_reset_toast_desc'),
+                        customTitle: t('station_reset_toast_title')
                       });
                     }}
-                    title="Скинути стан інвентарю та варильної стійки до початкового"
+                    title={t('station_reset_inventory_title')}
                   >
-                    Ски&shy;ну&shy;ти ін&shy;вен&shy;тар
+                    {t('station_reset_inventory')}
                   </button>
                 </div>
               </aside>
@@ -1839,13 +1839,13 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           role="status"
           title={
             brewedToast.potions && brewedToast.potions.length > 0
-              ? `${brewedToast.customTitle || 'Досягнення отримано!'}: ${brewedToast.potions.map(p => `${p.name}${p.count > 1 ? ` × ${p.count}` : ''}`).join(', ')}`
-              : brewedToast.name === 'Майстер зілля'
-                ? 'Зваріть 3 будь-які зілля одночасно на одній варильній стійці'
-                : brewedToast.name === 'Місцева броварня'
-                  ? 'Зваріть своє перше зілля'
+              ? `${brewedToast.customTitle || t('toast_achievement_unlocked')}: ${brewedToast.potions.map(p => `${p.name}${p.count > 1 ? ` × ${p.count}` : ''}`).join(', ')}`
+              : brewedToast.name === t('ach_master_alchemist_title')
+                ? t('ach_master_alchemist_desc')
+                : brewedToast.name === t('ach_local_brewery_title')
+                  ? t('ach_local_brewery_desc')
                   : !brewedToast.fromCard && brewedToast.catalogId
-                    ? 'Клацніть, щоб переглянути в каталозі'
+                    ? t('toast_click_to_view')
                     : ''
           }
         >
@@ -1865,7 +1865,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           </div>
           <div className="mc-station-toast-body">
             <div className="mc-station-toast-title">
-              {brewedToast.customTitle || 'Досягнення отримано!'}
+              {brewedToast.customTitle || t('toast_achievement_unlocked')}
             </div>
             <div className="mc-station-toast-desc">{brewedToast.name}</div>
             {brewedToast.potions && brewedToast.potions.length > 0 && (
@@ -1888,8 +1888,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
               e.stopPropagation();
               setBrewedToast(null);
             }}
-            title="Закрити"
-            aria-label="Закрити"
+            title={t('achievements_close')}
+            aria-label={t('achievements_close')}
           >
             ✕
           </button>

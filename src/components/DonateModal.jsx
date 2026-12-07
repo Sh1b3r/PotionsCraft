@@ -66,7 +66,7 @@ export default function DonateModal({ isOpen, onClose, isDark }) {
               playButtonClickSound();
               onClose();
             }}
-            aria-label="Close"
+            aria-label={t('achievements_close')}
           >
             ✕
           </button>

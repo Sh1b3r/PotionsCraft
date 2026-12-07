@@ -91,10 +91,10 @@ export default function BedrockStationView({ inventory, grid, output, brewingSta
         </section>
         <section className="mc-pocket-station mc-pocket-crafting-panel" aria-label={t('pocket_crafting_tab')} hidden={tab !== 'crafting'}>
           <div className="mc-pocket-crafting">
-            {preview && <div className="mc-pocket-missing" role="status">Для {getItemName(preview.id) || MINECRAFT_ITEMS[preview.id].name}: {Object.entries(preview.grid.reduce((counts, id) => { if (id) counts[id] = (counts[id] || 0) + 1; return counts; }, {})).map(([id, count]) => `${getItemName(id) || MINECRAFT_ITEMS[id].name} × ${count}`).join(', ')}<button type="button" onClick={() => setPreview(null)} aria-label="✕">✕</button></div>}
+            {preview && <div className="mc-pocket-missing" role="status">{t('pocket_for_item', { name: getItemName(preview.id) || MINECRAFT_ITEMS[preview.id].name })} {Object.entries(preview.grid.reduce((counts, id) => { if (id) counts[id] = (counts[id] || 0) + 1; return counts; }, {})).map(([id, count]) => `${getItemName(id) || MINECRAFT_ITEMS[id].name} × ${count}`).join(', ')}<button type="button" onClick={() => setPreview(null)} aria-label="✕">✕</button></div>}
             <div className="mc-pocket-crafting-row"><div className="mc-pocket-crafting-grid">{grid.map((item, index) => slot('crafting', index, item))}</div>
               <div className="mc-pocket-craft-arrow-box"><img className="mc-pixel-crafting-arrow mc-pocket-craft-arrow" src="/mc_crafting_arrow.png" alt="" /></div>
-              <div className="mc-pocket-output-column"><button type="button" className="mc-pocket-slot mc-pocket-output" aria-label={output ? `${output.name}` : 'Output'}
+              <div className="mc-pocket-output-column"><button type="button" className="mc-pocket-slot mc-pocket-output" aria-label={output ? `${getItemName(output.itemId || output.id) || output.name}` : t('pocket_output')}
                 onPointerDown={startCraft} onPointerUp={finishCraft} onPointerCancel={finishCraft} onLostPointerCapture={finishCraft}
                 onClick={e => { if (!e.detail && output) craftRef.current(); }}><Item item={output} /></button>
               </div>
@@ -104,12 +104,12 @@ export default function BedrockStationView({ inventory, grid, output, brewingSta
         </section>
       </div>
     </div>
-    <footer className="mc-pocket-selection" role="status">{selected ? <><img src={selected.sprite} alt="" /><span>{getItemName(selected.itemId || selected.id) || selected.name} × {controls.splitCount}</span>{(selected.maxStack || 64) > 1 && <button type="button" onClick={controls.collect} disabled={!controls.canCollect}>Collect</button>}</> : <span>{statusText}</span>}{containers > 0 && <button type="button" onClick={collectContainers}>{t('pocket_collect_bottles', { count: containers })}</button>}</footer>
-    {controls.split && selected && <div className="mc-pocket-overlay"><section role="dialog" aria-modal="true" aria-label="Split" className="mc-pocket-split">
+    <footer className="mc-pocket-selection" role="status">{selected ? <><img src={selected.sprite} alt="" /><span>{getItemName(selected.itemId || selected.id) || selected.name} × {controls.splitCount}</span>{(selected.maxStack || 64) > 1 && <button type="button" onClick={controls.collect} disabled={!controls.canCollect}>{t('pocket_collect')}</button>}</> : <span>{statusText}</span>}{containers > 0 && <button type="button" onClick={collectContainers}>{t('pocket_collect_bottles', { count: containers })}</button>}</footer>
+    {controls.split && selected && <div className="mc-pocket-overlay"><section role="dialog" aria-modal="true" aria-label={t('pocket_split')} className="mc-pocket-split">
       <h3>{getItemName(selected.itemId || selected.id) || selected.name}</h3><div className="mc-pocket-split-value"><img src={selected.sprite} alt="" />{controls.splitCount} / {selected.count}</div>
-      <input type="range" min="1" max={selected.count} value={controls.splitCount} onChange={e => controls.setCount(Number(e.target.value))} aria-label="Amount" />
-      <div className="mc-pocket-settings-actions"><button type="button" onClick={() => controls.setCount(1)}>1</button><button type="button" onClick={() => controls.setCount(Math.ceil(selected.count / 2))}>1/2</button><button type="button" onClick={() => controls.setCount(selected.count)}>All</button></div>
-      <button type="button" onClick={controls.closeSplit}>OK ({controls.splitCount})</button><button type="button" onClick={controls.clear}>Cancel</button>
+      <input type="range" min="1" max={selected.count} value={controls.splitCount} onChange={e => controls.setCount(Number(e.target.value))} aria-label={t('pocket_amount')} />
+      <div className="mc-pocket-settings-actions"><button type="button" onClick={() => controls.setCount(1)}>1</button><button type="button" onClick={() => controls.setCount(Math.ceil(selected.count / 2))}>1/2</button><button type="button" onClick={() => controls.setCount(selected.count)}>{t('pocket_all')}</button></div>
+      <button type="button" onClick={controls.closeSplit}>OK ({controls.splitCount})</button><button type="button" onClick={controls.clear}>{t('pocket_cancel')}</button>
     </section></div>}
   </div>;
 }

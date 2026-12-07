@@ -1,4 +1,5 @@
 import React from 'react';
+import { useI18n } from '../i18n';
 
 /**
  * Renders authentic Minecraft hearts just like in be.html (Minecraft Wiki)
@@ -12,6 +13,7 @@ export default function MinecraftHearts({
   prefix = '',
   suffix = ''
 }) {
+  const { t } = useI18n();
   const fullCount = count !== undefined ? count : (half > 0 ? 0 : 1);
   const hearts = [];
 
@@ -25,7 +27,7 @@ export default function MinecraftHearts({
         key={`full-${i}`}
         src={fullIcon}
         alt={type === 'poison' ? '💚' : '❤️'}
-        title={label || `${fullCount} ${fullCount > 1 ? 'серця' : 'серце'}`}
+        title={label || `${fullCount} ${fullCount > 1 ? t('heart_plural') : t('heart_singular')}`}
         className="mc-heart-img"
         width="14"
         height="14"
@@ -41,7 +43,7 @@ export default function MinecraftHearts({
           key={`half-${j}`}
           src={halfIcon}
           alt={type === 'poison' ? '💔' : '💔'}
-          title={label || '0.5 серця'}
+          title={label || `0.5 ${t('heart_plural')}`}
           className="mc-heart-img"
           width="14"
           height="14"
@@ -53,7 +55,7 @@ export default function MinecraftHearts({
   return (
     <span
       className="nowrap mc-hearts"
-      title={label || `${fullCount + (half ? 0.5 : 0)} серця`}
+      title={label || `${fullCount + (half ? 0.5 : 0)} ${t('heart_plural')}`}
     >
       {prefix && <span className="mc-hearts-prefix">{prefix}</span>}
       <span className="iconbar pixel-image nowrap">

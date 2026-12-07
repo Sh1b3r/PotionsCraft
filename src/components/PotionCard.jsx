@@ -47,22 +47,18 @@ export default function PotionCard({
 
   const primaryEffectLore = (() => {
     if (potion.id === 'turtle_master') {
-      if (lang === 'ru') return '&9Стойкость III (0:20)';
-      if (lang === 'en') return '&9Resistance III (0:20)';
-      return '&9Стійкість III (0:20)';
+      return `&9${t('effect_resistance')} III (0:20)`;
     }
     const effName = potion.effectName || nominativeTitle;
     const dur = potion.duration?.split('/')[0]?.trim() || potion.duration;
-    return dur === 'Миттєво' || dur === 'Instant' || dur === 'Мгновенно'
+    return dur === 'Миттєво' || dur === 'Instant' || dur === 'Мгновенно' || dur === t('card_instant')
       ? `&9${effName}`
       : `&9${effName} (${dur})`;
   })();
 
   const secondaryEffectLore = (() => {
     if (potion.id === 'turtle_master') {
-      if (lang === 'ru') return '&cЗамедление IV (0:20)';
-      if (lang === 'en') return '&cSlowness IV (0:20)';
-      return '&cПовільність IV (0:20)';
+      return `&c${t('effect_slowness')} IV (0:20)`;
     }
     return null;
   })();
@@ -162,7 +158,7 @@ export default function PotionCard({
                     >
                       <img
                         src={potion.effectIcon}
-                        alt="Ефект"
+                        alt={t('effect_alt')}
                         className="card-effect-img"
                         width="28"
                         height="28"
@@ -174,7 +170,7 @@ export default function PotionCard({
                     <a href="/heroine.html" className="effect-link">
                       <img
                         src={potion.effectIcon}
-                        alt="Ефект"
+                        alt={t('effect_alt')}
                         className="card-effect-img"
                         width="28"
                         height="28"
@@ -185,7 +181,7 @@ export default function PotionCard({
                   ) : (
                     <img
                       src={potion.effectIcon}
-                      alt="Ефект"
+                      alt={t('effect_alt')}
                       className="card-effect-img"
                       width="28"
                       height="28"
@@ -202,7 +198,7 @@ export default function PotionCard({
                   <span className="sprite-file">
                     <img
                       src={potion.secondaryEffectIcon}
-                      alt="Додатковий ефект"
+                      alt={t('secondary_effect_alt')}
                       className="card-effect-img"
                       width="28"
                       height="28"
@@ -338,7 +334,7 @@ export default function PotionCard({
                   <span className="sprite-file">
                     <img
                       src={potion.effectIcon}
-                      alt="Ефект"
+                      alt={t('effect_alt')}
                       className="mobile-effect-icon-img"
                       width="32"
                       height="32"
@@ -354,7 +350,7 @@ export default function PotionCard({
                     <span className="sprite-file">
                       <img
                         src={potion.secondaryEffectIcon}
-                        alt="Додатковий ефект"
+                        alt={t('secondary_effect_alt')}
                         className="mobile-effect-icon-img"
                         width="32"
                         height="32"

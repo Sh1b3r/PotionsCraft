@@ -4,45 +4,49 @@ import BrewingStandFrame from './BrewingStandFrame';
 import BrewingArrow from './BrewingArrow';
 import BrewingBubbles from './BrewingBubbles';
 import { BREWING_STAND_DATA } from '../data/brewingStandData';
-import { WIKI_REAGENTS } from '../data/wikiTooltipsData';
+import { useI18n } from '../i18n';
 
 export default function BrewingStandWidget({ potion, inModal = false }) {
+  const { t, getItemName } = useI18n();
   if (!potion) return null;
 
-  // Retrieve exact recipe data from Ukrainian Minecraft Wiki dataset
   const wikiData = BREWING_STAND_DATA[potion.id];
 
-  const reagentTitle = wikiData?.reagent?.title || potion.ingredient || 'Незерський наріст';
+  const reagentTitle = potion.ingredient || getItemName('nether_wart');
   const reagentLocalSrc = wikiData?.reagent?.localSrc || potion.ingredientSprite || '/items/nether_wart.png';
   const reagentWikiSrc = wikiData?.reagent?.wikiSrc;
 
-  // Reagent wiki metadata from be.html (only title, plus lore only for turtle shell)
-  const reagentMeta = WIKI_REAGENTS[reagentTitle] || {
-    title: reagentTitle
+  const reagentMeta = {
+    title: reagentTitle,
+    lore: potion.id === 'turtle_master' ? t('minetip_when_on_head') : undefined,
   };
+
+  const basePotionTitle = potion.base || getItemName('awkward_potion');
+  const baseLore = `&7${t('minetip_no_effects')}`;
 
   // The base potion bottle is always placed in the center slot (output2) for visual consistency across cards
   const output1 = null;
-  const output2 = wikiData?.output2 || wikiData?.output1 || {
-    title: potion.base || 'Незграбне зілля',
-    localSrc: potion.baseSprite || '/items/water_bottle.png',
-    text: '&7Немає ефектів'
+  const output2 = {
+    ...(wikiData?.output2 || wikiData?.output1 || {}),
+    title: basePotionTitle,
+    localSrc: wikiData?.output2?.localSrc || wikiData?.output1?.localSrc || potion.baseSprite || '/items/water_bottle.png',
+    text: baseLore,
   };
   const output3 = null;
 
-  const renderSlot = (slotData, slotClass, defaultLabel) => {
+  const renderSlot = (slotData, slotClass) => {
     if (slotData) {
       return (
         <TooltipTrigger
           as="span"
           title={slotData.title}
-          lore={slotData.text || '&7Немає ефектів'}
+          lore={slotData.text || baseLore}
         >
           <span className={`invslot ${slotClass}`}>
             <span
               className="invslot-item invslot-item-image"
               data-minetip-title={slotData.title}
-              data-minetip-text={slotData.text || '&7Немає ефектів'}
+              data-minetip-text={slotData.text || baseLore}
             >
               <span typeof="mw:File">
                 <img
@@ -118,9 +122,9 @@ export default function BrewingStandWidget({ potion, inModal = false }) {
 
             {/* Bottom Output Row: 3 Bottle Slots from Wiki Table */}
             <span className="mcui-output">
-              {renderSlot(output1, 'mcui-output1', 'Порожній слот')}
-              {renderSlot(output2, 'mcui-output2', output2?.title || 'Порожній слот')}
-              {renderSlot(output3, 'mcui-output3', 'Порожній слот')}
+              {renderSlot(output1, 'mcui-output1')}
+              {renderSlot(output2, 'mcui-output2')}
+              {renderSlot(output3, 'mcui-output3')}
             </span>
           </span>
         </span>

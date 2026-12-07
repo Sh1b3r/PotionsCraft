@@ -10,7 +10,7 @@ export default function PotionDescriptionContent({ potionId, description, compac
   const { lang } = useI18n();
 
   const isRu = lang === 'ru';
-  const isEn = lang === 'en';
+  const isEn = lang !== 'ru' && lang !== 'uk';
 
   switch (potionId) {
     case 'healing': {
