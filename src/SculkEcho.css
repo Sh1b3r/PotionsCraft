@@ -283,3 +283,31 @@ body.dark-theme .gradient-container { background-color: #0f766e; }
 .mc-donate-window.dark-theme .mc-donate-footer {
   color: var(--sculk-muted) !important;
 }
+
+/* Sculk Echo: Search hotkey badge, Copy pill, Scroll-to-Top */
+.dark-theme .search-kbd-hint {
+  background: var(--sculk-raised);
+  border-color: var(--sculk-edge);
+  color: var(--sculk-echo);
+  box-shadow: inset 1px 1px 0 #28616b, inset -1px -1px 0 var(--sculk-shadow);
+}
+.dark-theme .card-copied-pill {
+  background: #155653;
+  border-color: var(--sculk-glow);
+  color: var(--sculk-echo);
+  text-shadow: 1px 1px 0 var(--sculk-shadow);
+}
+.dark-theme .mc-scroll-top-btn {
+  background-color: var(--sculk-raised);
+  background-image: linear-gradient(180deg, #123c47 0%, #071e27 100%);
+  border-color: var(--sculk-edge);
+  box-shadow: inset 2px 2px 0 #28616b, inset -2px -2px 0 var(--sculk-shadow), 0 4px 16px #020c11aa;
+  color: var(--sculk-glow);
+  text-shadow: 1px 1px 0 var(--sculk-shadow);
+}
+.dark-theme .mc-scroll-top-btn:hover {
+  background-color: #174a54;
+  background-image: linear-gradient(180deg, #1c5a66 0%, #0d303b 100%);
+  border-color: var(--sculk-glow);
+  color: #ffffa0;
+}

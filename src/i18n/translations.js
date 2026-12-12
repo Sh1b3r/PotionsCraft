@@ -221,6 +221,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Замедление',
     sound_mute: 'Выключить звук',
     sound_unmute: 'Включить звук',
+    scroll_to_top: 'Наверх',
+    card_copy_link: 'Скопировать ссылку на зелье',
+    card_link_copied: 'Ссылка скопирована!',
   },
 
   uk: {
@@ -427,6 +430,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Повільність',
     sound_mute: 'Вимкнути звук',
     sound_unmute: 'Увімкнути звук',
+    scroll_to_top: 'Догори',
+    card_copy_link: 'Скопіювати посилання на зілля',
+    card_link_copied: 'Посилання скопійовано!',
   },
 
   en: {
@@ -633,6 +639,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Slowness',
     sound_mute: 'Mute sound',
     sound_unmute: 'Unmute sound',
+    scroll_to_top: 'Back to top',
+    card_copy_link: 'Copy link to potion',
+    card_link_copied: 'Link copied!',
   },
 
   de: {
@@ -839,6 +848,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Langsamkeit',
     sound_mute: 'Ton aus',
     sound_unmute: 'Ton ein',
+    scroll_to_top: 'Nach oben',
+    card_copy_link: 'Link zum Trank kopieren',
+    card_link_copied: 'Link kopiert!',
   },
 
   fr: {
@@ -1045,6 +1057,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Lenteur',
     sound_mute: 'Couper le son',
     sound_unmute: 'Activer le son',
+    scroll_to_top: 'Haut de page',
+    card_copy_link: 'Copier le lien de la potion',
+    card_link_copied: 'Lien copié !',
   },
 
   es: {
@@ -1251,6 +1266,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Lentitud',
     sound_mute: 'Silenciar',
     sound_unmute: 'Activar sonido',
+    scroll_to_top: 'Volver arriba',
+    card_copy_link: 'Copiar enlace de la poción',
+    card_link_copied: '¡Enlace copiado!',
   },
 
   pl: {
@@ -1457,6 +1475,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Spowolnienie',
     sound_mute: 'Wycisz dźwięk',
     sound_unmute: 'Włącz dźwięk',
+    scroll_to_top: 'Na górę',
+    card_copy_link: 'Kopiuj link do mikstury',
+    card_link_copied: 'Link skopiowany!',
   },
 
   pt: {
@@ -1663,6 +1684,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Lentidão',
     sound_mute: 'Silenciar som',
     sound_unmute: 'Ativar som',
+    scroll_to_top: 'Voltar ao topo',
+    card_copy_link: 'Copiar link da poção',
+    card_link_copied: 'Link copiado!',
   },
 
   it: {
@@ -1869,6 +1893,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: 'Lentezza',
     sound_mute: 'Disattiva audio',
     sound_unmute: 'Attiva audio',
+    scroll_to_top: 'Torna su',
+    card_copy_link: 'Copia link alla pozione',
+    card_link_copied: 'Link copiato!',
   },
 
   zh: {
@@ -2075,6 +2102,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: '缓慢',
     sound_mute: '静音',
     sound_unmute: '开启声音',
+    scroll_to_top: '返回顶部',
+    card_copy_link: '复制药水链接',
+    card_link_copied: '链接已复制！',
   },
 
   ja: {
@@ -2281,6 +2311,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: '移動速度低下',
     sound_mute: 'ミュート',
     sound_unmute: '音声オン',
+    scroll_to_top: 'トップへ戻る',
+    card_copy_link: 'ポーションのリンクをコピー',
+    card_link_copied: 'コピーしました！',
   },
 
   ko: {
@@ -2487,6 +2520,9 @@ export const UI_TRANSLATIONS = {
     effect_slowness: '속도 감소',
     sound_mute: '음소거',
     sound_unmute: '소리 켜기',
+    scroll_to_top: '맨 위로',
+    card_copy_link: '물약 링크 복사',
+    card_link_copied: '링크 복사됨!',
   }
 };
 

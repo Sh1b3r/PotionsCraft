@@ -64,4 +64,10 @@ describe('12-language localization integrity', () => {
       }
     }
   });
+
+  it('has no dead .mp4 video references left in POTIONS_DATA', () => {
+    for (const p of POTIONS_DATA) {
+      expect(p.video).toBeUndefined();
+    }
+  });
 });

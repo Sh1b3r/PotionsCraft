@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { playButtonClickSound } from '../utils/soundEffects';
 import { useI18n } from '../i18n';
 
@@ -14,6 +14,26 @@ export default function PotionSearch({
   onReset
 }) {
   const { t, localizedPotions } = useI18n();
+  const inputRef = useRef(null);
+
+  // Global keyboard shortcuts: '/' or Ctrl/Cmd+K focuses search
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      const target = e.target;
+      const isEditable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+      } else if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
 
   const categories = [
     { id: 'all', label: t('cat_all'), icon: '✨', count: counts.all },
@@ -129,6 +149,7 @@ export default function PotionSearch({
         <div className="search-input-wrapper">
           <span className="search-icon">🔍</span>
           <input
+            ref={inputRef}
             type="text"
             className="search-input"
             value={searchQuery}
@@ -142,11 +163,19 @@ export default function PotionSearch({
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 recordSearchTerm(e.currentTarget.value);
+              } else if (e.key === 'Escape') {
+                if (searchQuery) {
+                  onSearchChange('');
+                }
+                e.currentTarget.blur();
               }
             }}
             placeholder={t('search_placeholder')}
             aria-label={t('search_placeholder')}
           />
+          {!searchQuery && (
+            <kbd className="search-kbd-hint" aria-hidden="true">/</kbd>
+          )}
           {searchQuery && (
             <button
               type="button"

@@ -7,6 +7,7 @@ import PotionSearch from './components/PotionSearch';
 import BaseModifiersTable from './components/BaseModifiersTable';
 import MinecraftStationWidget from './components/MinecraftStationWidget';
 import { POTIONS_DATA } from './data/potionsData';
+import { playButtonClickSound } from './utils/soundEffects';
 import { useI18n } from './i18n';
 import './App.css';
 import './SculkEcho.css';
@@ -41,10 +42,46 @@ export default function App() {
   const themeTransitionRef = useRef(null);
   const requestedThemeRef = useRef(theme);
 
-  // Modals
+  // Modals & Deep-link highlight & Scroll-to-top
   const [activeEasterEgg, setActiveEasterEgg] = useState(null);
   const [isAchievementsOpen, setIsAchievementsOpen] = useState(false);
   const [isDonateOpen, setIsDonateOpen] = useState(false);
+  const [highlightedPotionId, setHighlightedPotionId] = useState(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  // Scroll-to-top visibility listener
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 520);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Deep-link support: ?potion=<id> or #potion-card-<id>
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const queryPotion = params.get('potion')?.trim().toLowerCase();
+      const hashMatch = window.location.hash.match(/^#potion-card-([a-z0-9_]+)$/i);
+      const targetId = queryPotion || hashMatch?.[1]?.toLowerCase();
+      if (!targetId) return;
+      const exists = POTIONS_DATA.some((p) => p.id === targetId);
+      if (!exists) return;
+
+      setHighlightedPotionId(targetId);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(`potion-card-${targetId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 180);
+      const clearHighlight = setTimeout(() => setHighlightedPotionId(null), 4000);
+      return () => {
+        clearTimeout(timer);
+        clearTimeout(clearHighlight);
+      };
+    } catch {}
+  }, []);
 
   const logoDaySrc = '/logo_light.svg';
   const logoSculkSrc = '/logo_dark.svg';
@@ -261,6 +298,7 @@ export default function App() {
                           key={potion.id}
                           potion={potion}
                           isDark={isDark}
+                          isSelected={highlightedPotionId === potion.id}
                           onOpenEasterEgg={handleOpenEasterEgg}
                         />
                       ))}
@@ -279,6 +317,7 @@ export default function App() {
                           key={potion.id}
                           potion={potion}
                           isDark={isDark}
+                          isSelected={highlightedPotionId === potion.id}
                           onOpenEasterEgg={handleOpenEasterEgg}
                         />
                       ))}
@@ -297,6 +336,7 @@ export default function App() {
                           key={potion.id}
                           potion={potion}
                           isDark={isDark}
+                          isSelected={highlightedPotionId === potion.id}
                           onOpenEasterEgg={handleOpenEasterEgg}
                         />
                       ))}
@@ -322,6 +362,22 @@ export default function App() {
         </div>
 
 
+
+        {/* Scroll to Top button */}
+        {showScrollTop && (
+          <button
+            type="button"
+            className="mc-scroll-top-btn"
+            onClick={() => {
+              playButtonClickSound();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            title={t('scroll_to_top')}
+            aria-label={t('scroll_to_top')}
+          >
+            ▲
+          </button>
+        )}
 
         {/* Lazy-loaded Modals */}
         <Suspense fallback={null}>

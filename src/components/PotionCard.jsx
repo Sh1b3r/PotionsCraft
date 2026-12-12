@@ -1,9 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import BrewingStandWidget from './BrewingStandWidget';
 import { TooltipTrigger } from './MinecraftTooltip';
 import MinecraftHearts from './MinecraftHearts';
 import PotionDescriptionContent from './PotionDescriptionContent';
-import { WIKI_POTIONS } from '../data/wikiTooltipsData';
 import { playButtonClickSound, playBubbleSound } from '../utils/soundEffects';
 import { useI18n } from '../i18n';
 
@@ -13,8 +12,25 @@ export default function PotionCard({
   onOpenEasterEgg,
   isSelected,
 }) {
-  const { t, lang } = useI18n();
-  const wikiPotion = WIKI_POTIONS[potion.id];
+  const { t } = useI18n();
+  const [linkCopied, setLinkCopied] = useState(false);
+
+  const handleCopyDeepLink = (e) => {
+    e?.stopPropagation?.();
+    playButtonClickSound();
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('potion', potion.id);
+      url.hash = '';
+      const shareUrl = url.toString();
+      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+      }
+      setLinkCopied(true);
+      setTimeout(() => setLinkCopied(false), 1800);
+    } catch {}
+  };
 
   // Render description with authentic Minecraft Wiki hearts
   const renderDescription = () => {
@@ -115,9 +131,8 @@ export default function PotionCard({
                           if (potion.easterEgg && potion.id === 'healing') {
                             playButtonClickSound();
                             onOpenEasterEgg(potion.easterEgg);
-                          } else if (onSelect3D) {
+                          } else {
                             playBubbleSound();
-                            onSelect3D(potion);
                           }
                         }}
                         style={{ cursor: 'pointer' }}
@@ -128,17 +143,15 @@ export default function PotionCard({
               </TooltipTrigger>
               <h3
                 className={`cardh3 ${isDark ? 'dark-theme' : 'light-theme'}`}
-                onClick={() => {
-                  if (onSelect3D) {
-                    playBubbleSound();
-                    onSelect3D(potion);
-                  }
-                }}
+                onClick={handleCopyDeepLink}
                 style={{ cursor: 'pointer' }}
-                title={potion.name}
+                title={linkCopied ? t('card_link_copied') : t('card_copy_link')}
               >
                 {formattedNominativeTitle}
               </h3>
+              {linkCopied && (
+                <span className="card-copied-pill" role="status">{t('card_link_copied')}</span>
+              )}
             </div>
 
             <div className="card-effect-badges">
@@ -299,9 +312,8 @@ export default function PotionCard({
                             if (potion.easterEgg && potion.id === 'healing') {
                               playButtonClickSound();
                               onOpenEasterEgg(potion.easterEgg);
-                            } else if (onSelect3D) {
+                            } else {
                               playBubbleSound();
-                              onSelect3D(potion);
                             }
                           }}
                           style={{ cursor: 'pointer' }}
@@ -315,15 +327,10 @@ export default function PotionCard({
               {/* 2. Назва ефекту (у називному відмінку без слова "зілля") */}
               <h3
                 className={`mobile-header-potion-title ${isDark ? 'dark-theme' : 'light-theme'}`}
-                onClick={() => {
-                  if (onSelect3D) {
-                    playBubbleSound();
-                    onSelect3D(potion);
-                  }
-                }}
-                title={nominativeTitle}
+                onClick={handleCopyDeepLink}
+                title={linkCopied ? t('card_link_copied') : t('card_copy_link')}
               >
-                {formattedNominativeTitle}
+                {linkCopied ? t('card_link_copied') : formattedNominativeTitle}
               </h3>
 
               {/* 3. Картинка ефекту */}

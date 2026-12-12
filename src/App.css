@@ -5118,3 +5118,77 @@ body.light-theme .mc-pocket-split>input {
   padding-top: 4px;
   opacity: 0.9;
 }
+
+/* =========================================
+   Search Hotkey Badge, Copy Pill & Scroll-to-Top
+   ========================================= */
+.search-kbd-hint {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 7px;
+  font-family: 'Minecraft', monospace, sans-serif;
+  font-size: 11px;
+  line-height: 1.2;
+  border: 2px solid #555555;
+  background: #d0d0d0;
+  color: #3a3a3a;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #7a7a7a;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .search-kbd-hint {
+    display: none;
+  }
+}
+
+.card-copied-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  font-family: 'Minecraft', monospace, sans-serif;
+  font-size: 11px;
+  border: 2px solid #000000;
+  background: #4e9a06;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #1e3d02;
+  white-space: nowrap;
+}
+
+.mc-scroll-top-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 180;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: 'Minecraft', monospace, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background-color: #c6c6c6;
+  background-image: linear-gradient(180deg, #dbdbdb 0%, #b8b8b8 100%);
+  box-shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #555555, 0 4px 12px rgba(0, 0, 0, 0.35);
+  color: #1e1e1f;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+.mc-scroll-top-btn:hover {
+  background-color: #d6d6d6;
+  background-image: linear-gradient(180deg, #e8e8e8 0%, #c4c4c4 100%);
+  color: #000000;
+}
+
+.mc-scroll-top-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 2px 2px 0 #555555, inset -2px -2px 0 #ffffff;
+}
