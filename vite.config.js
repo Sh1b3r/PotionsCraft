@@ -17,6 +17,19 @@ export default defineConfig({
         no: resolve(__dirname, 'no.html'),
         heroine: resolve(__dirname, 'heroine.html'),
       },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+            return 'react-vendor';
+          }
+          if (id.includes('src/i18n/translations.js') || id.includes('src/i18n/potionDescriptions.js')) {
+            return 'i18n-data';
+          }
+          if (id.includes('src/data/')) {
+            return 'game-data';
+          }
+        },
+      },
     },
   },
 });

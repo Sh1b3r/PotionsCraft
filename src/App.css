@@ -3735,7 +3735,8 @@ body.light-theme .mc-pocket-split>input {
   transform: translateY(1px);
 }
 
-.mc-header-adv-icon {
+.mc-header-adv-icon,
+.mc-header-sound-icon {
   width: 22px;
   height: 22px;
   display: block;
@@ -3743,6 +3744,15 @@ body.light-theme .mc-pocket-split>input {
   image-rendering: pixelated;
   image-rendering: -moz-crisp-edges;
   image-rendering: crisp-edges;
+}
+
+.mc-header-sound-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.mc-header-sound-btn.is-muted {
+  opacity: 0.78;
 }
 
 @media (max-width: 580px) {

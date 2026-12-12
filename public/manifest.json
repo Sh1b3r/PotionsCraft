@@ -1,0 +1,26 @@
+{
+  "name": "PotionsCraft — Minecraft Brewing Guide",
+  "short_name": "PotionsCraft",
+  "description": "Interactive Minecraft potions guide, crafting table, and brewing stand simulator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#031116",
+  "theme_color": "#071e27",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/Potion_of_Swiftness_JE3.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo_dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

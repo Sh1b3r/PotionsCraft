@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import BrewingStandFrame from './BrewingStandFrame';
-import AchievementsModal from './AchievementsModal';
 import { playButtonClickSound } from '../utils/soundEffects';
 import { useI18n } from '../i18n';
+
+const AchievementsModal = lazy(() => import('./AchievementsModal'));
 
 export function useMobileStation() {
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 720px), (pointer: coarse)').matches);
@@ -163,11 +164,15 @@ export default function MobileStationShell({
           <label><span>{t('station_recipe_book')}</span><input type="checkbox" checked={settings.recipeBook} onChange={e => onSettingsChange({ ...settings, recipeBook: e.target.checked })} /></label>
           <div className="mc-pocket-settings-actions"><button type="button" onClick={() => onSettingsChange(POCKET_DEFAULTS)}>{t('station_reset')}</button><button type="button" onClick={() => setConfig(false)}>{t('station_done')}</button></div>
         </section></div>}
-        <AchievementsModal
-          isOpen={showAchievements}
-          onClose={() => setShowAchievements(false)}
-          isDark={currentIsDark}
-        />
+        {showAchievements && (
+          <Suspense fallback={null}>
+            <AchievementsModal
+              isOpen={showAchievements}
+              onClose={() => setShowAchievements(false)}
+              isDark={currentIsDark}
+            />
+          </Suspense>
+        )}
       </div>
     </div>, document.body)}
   </>;

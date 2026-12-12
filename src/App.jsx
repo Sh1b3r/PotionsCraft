@@ -1,18 +1,19 @@
-import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import { flushSync } from 'react-dom';
 import Header from './components/Header';
 import PotionCard from './components/PotionCard';
-import EasterEggModal from './components/EasterEggModal';
 import { TooltipProvider } from './components/MinecraftTooltip';
 import PotionSearch from './components/PotionSearch';
 import BaseModifiersTable from './components/BaseModifiersTable';
 import MinecraftStationWidget from './components/MinecraftStationWidget';
-import AchievementsModal from './components/AchievementsModal';
-import DonateModal from './components/DonateModal';
 import { POTIONS_DATA } from './data/potionsData';
 import { useI18n } from './i18n';
 import './App.css';
 import './SculkEcho.css';
+
+const EasterEggModal = lazy(() => import('./components/EasterEggModal'));
+const AchievementsModal = lazy(() => import('./components/AchievementsModal'));
+const DonateModal = lazy(() => import('./components/DonateModal'));
 
 const THEME_IMAGES = [
   '/logo_light.svg', '/logo_dark.svg',
@@ -322,24 +323,31 @@ export default function App() {
 
 
 
-        {/* Easter Egg Modals */}
-        <EasterEggModal
-          type={activeEasterEgg}
-          onClose={handleCloseEasterEgg}
-        />
+        {/* Lazy-loaded Modals */}
+        <Suspense fallback={null}>
+          {activeEasterEgg && (
+            <EasterEggModal
+              type={activeEasterEgg}
+              onClose={handleCloseEasterEgg}
+            />
+          )}
 
-        {/* Global Achievements Modal */}
-        <AchievementsModal
-          isOpen={isAchievementsOpen}
-          onClose={() => setIsAchievementsOpen(false)}
-          isDark={isDark}
-        />
+          {isAchievementsOpen && (
+            <AchievementsModal
+              isOpen={isAchievementsOpen}
+              onClose={() => setIsAchievementsOpen(false)}
+              isDark={isDark}
+            />
+          )}
 
-        <DonateModal
-          isOpen={isDonateOpen}
-          onClose={() => setIsDonateOpen(false)}
-          isDark={isDark}
-        />
+          {isDonateOpen && (
+            <DonateModal
+              isOpen={isDonateOpen}
+              onClose={() => setIsDonateOpen(false)}
+              isDark={isDark}
+            />
+          )}
+        </Suspense>
       </div>
     </TooltipProvider>
   );

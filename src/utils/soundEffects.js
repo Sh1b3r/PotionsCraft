@@ -1,8 +1,26 @@
 // Minecraft-style audio synthesizer using Web Audio API
 
+const MUTE_STORAGE_KEY = 'potionscraft_sound_muted';
 let audioCtx = null;
 
+export function isSoundMuted() {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setSoundMuted(muted) {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(MUTE_STORAGE_KEY, muted ? 'true' : 'false');
+    }
+  } catch {}
+}
+
 function getAudioContext() {
+  if (isSoundMuted()) return null;
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (AudioContextClass) {

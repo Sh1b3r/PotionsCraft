@@ -36,8 +36,13 @@ export function I18nProvider({ children }) {
   const [lang, setLang] = useState(getDetectedLanguage);
 
   useEffect(() => {
-    // Keep html lang attribute in sync
+    // Keep html lang attribute and meta description in sync
     document.documentElement.lang = lang;
+    const desc = UI_TRANSLATIONS[lang]?.app_description || UI_TRANSLATIONS.en?.app_description;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (desc && metaDesc) {
+      metaDesc.setAttribute('content', desc);
+    }
 
     // Listen for language change events on the window if user changes OS preferences
     const handleLanguageChange = () => {

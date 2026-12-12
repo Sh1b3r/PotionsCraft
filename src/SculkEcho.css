@@ -197,3 +197,89 @@ body.dark-theme .gradient-container { background-color: #0f766e; }
 .dark-theme .mc-mobile-launch-chevron { color: #54dfcd !important; text-shadow: 2px 2px 0px #031110 !important; }
 .dark-theme .mc-mobile-launch:focus-visible { outline: 2px solid #54dfcd !important; outline-offset: 2px; }
 .dark-theme .minecraft-tooltip-box { background-color: #031116f5; border-color: var(--sculk-glow); box-shadow: 0 0 0 2px var(--sculk-edge), 0 4px 16px #020c1188; }
+
+/* Sculk Echo: Sound button & Donate Modal */
+.dark-theme .mc-header-sound-btn {
+  background-color: var(--sculk-raised) !important;
+  background-image: linear-gradient(180deg, #123c47 0%, #071e27 100%) !important;
+  border-color: var(--sculk-edge) !important;
+  box-shadow: inset 2px 2px 0px #28616b, inset -2px -2px 0px #020c11 !important;
+  color: var(--sculk-echo) !important;
+}
+.dark-theme .mc-header-sound-btn:hover {
+  background-color: #174a54 !important;
+  background-image: linear-gradient(180deg, #1c5a66 0%, #0d303b 100%) !important;
+  border-color: var(--sculk-glow) !important;
+  color: #ffffa0 !important;
+}
+.dark-theme .mc-header-sound-btn.is-muted {
+  color: var(--sculk-muted) !important;
+}
+
+.mc-donate-window.dark-theme {
+  background: var(--sculk-panel) !important;
+  border: 3px solid var(--sculk-edge) !important;
+  box-shadow: inset 2px 2px 0px #28616b, inset -2px -2px 0px var(--sculk-shadow), 0 0 0 2px #020c11, 0 12px 36px #020c11cc !important;
+  color: var(--sculk-text) !important;
+}
+.mc-donate-window.dark-theme .mc-achievements-header {
+  background: var(--sculk-raised) !important;
+  border-bottom: 2px solid var(--sculk-edge) !important;
+}
+.mc-donate-window.dark-theme .mc-achievements-header-title h2 {
+  color: var(--sculk-echo) !important;
+  text-shadow: 2px 2px var(--sculk-shadow), 0 0 10px #54dfcd33 !important;
+}
+.mc-donate-window.dark-theme .mc-achievements-close-btn {
+  background: var(--sculk-slot) !important;
+  border-color: var(--sculk-edge) !important;
+  color: var(--sculk-text) !important;
+  box-shadow: inset 2px 2px 0px #28616b, inset -2px -2px 0px var(--sculk-shadow) !important;
+}
+.mc-donate-window.dark-theme .mc-achievements-close-btn:hover {
+  background: #174a54 !important;
+  border-color: var(--sculk-glow) !important;
+  color: #ffffa0 !important;
+}
+.mc-donate-window.dark-theme .mc-donate-subtitle {
+  background: var(--sculk-void) !important;
+  border-color: var(--sculk-edge) !important;
+  box-shadow: inset 2px 2px 0px var(--sculk-shadow), inset -2px -2px 0px #123c47 !important;
+  color: var(--sculk-text) !important;
+}
+.mc-donate-window.dark-theme .mc-donate-option-card {
+  background: var(--sculk-raised) !important;
+  border-color: var(--sculk-edge) !important;
+  box-shadow: inset 2px 2px 0px #1f535d, inset -2px -2px 0px var(--sculk-shadow) !important;
+  color: var(--sculk-text) !important;
+}
+.mc-donate-window.dark-theme .mc-donate-opt-badge {
+  background: var(--sculk-void) !important;
+  border-color: var(--sculk-edge) !important;
+  color: var(--sculk-echo) !important;
+}
+.mc-donate-window.dark-theme .mc-donate-opt-title {
+  color: var(--sculk-echo) !important;
+}
+.mc-donate-window.dark-theme .mc-donate-opt-desc {
+  color: var(--sculk-muted) !important;
+  opacity: 1 !important;
+}
+.mc-donate-window.dark-theme .mc-donate-opt-btn {
+  background-color: #0f3d38 !important;
+  background-image: linear-gradient(180deg, #144e48 0%, #0a2d29 100%) !important;
+  border-color: var(--sculk-edge) !important;
+  box-shadow: inset 2px 2px 0px #246d65, inset -2px -2px 0px #041413 !important;
+  color: var(--sculk-glow) !important;
+  text-shadow: 1px 1px 0px #020c11 !important;
+}
+.mc-donate-window.dark-theme .mc-donate-opt-btn:hover {
+  background-color: #175750 !important;
+  background-image: linear-gradient(180deg, #1c6860 0%, #124741 100%) !important;
+  border-color: var(--sculk-glow) !important;
+  box-shadow: inset 2px 2px 0px #2dd4bf, inset -2px -2px 0px #071f1d !important;
+  color: #ffffa0 !important;
+}
+.mc-donate-window.dark-theme .mc-donate-footer {
+  color: var(--sculk-muted) !important;
+}

@@ -219,11 +219,13 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'сердца',
     effect_resistance: 'Сопротивление',
     effect_slowness: 'Замедление',
+    sound_mute: 'Выключить звук',
+    sound_unmute: 'Включить звук',
   },
 
   uk: {
     app_title: 'PotionsCraft',
-    app_description: 'Інтерактивний посібник із зілля Minecraft з 3D пляшками та симулятором варіння',
+    app_description: 'Інтерактивний посібник із зіллєваріння Minecraft із симулятором варіння та крафту',
     donate: 'Підтримати',
     achievements: 'Досягнення',
     toggle_to_light: 'Перемкнути на День (Світла тема)',
@@ -423,6 +425,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'серця',
     effect_resistance: 'Стійкість',
     effect_slowness: 'Повільність',
+    sound_mute: 'Вимкнути звук',
+    sound_unmute: 'Увімкнути звук',
   },
 
   en: {
@@ -627,6 +631,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'hearts',
     effect_resistance: 'Resistance',
     effect_slowness: 'Slowness',
+    sound_mute: 'Mute sound',
+    sound_unmute: 'Unmute sound',
   },
 
   de: {
@@ -831,6 +837,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'Herzen',
     effect_resistance: 'Resistenz',
     effect_slowness: 'Langsamkeit',
+    sound_mute: 'Ton aus',
+    sound_unmute: 'Ton ein',
   },
 
   fr: {
@@ -1035,6 +1043,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'cœurs',
     effect_resistance: 'Résistance',
     effect_slowness: 'Lenteur',
+    sound_mute: 'Couper le son',
+    sound_unmute: 'Activer le son',
   },
 
   es: {
@@ -1239,6 +1249,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'corazones',
     effect_resistance: 'Resistencia',
     effect_slowness: 'Lentitud',
+    sound_mute: 'Silenciar',
+    sound_unmute: 'Activar sonido',
   },
 
   pl: {
@@ -1443,6 +1455,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'serca',
     effect_resistance: 'Odporność',
     effect_slowness: 'Spowolnienie',
+    sound_mute: 'Wycisz dźwięk',
+    sound_unmute: 'Włącz dźwięk',
   },
 
   pt: {
@@ -1647,6 +1661,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'corações',
     effect_resistance: 'Resistência',
     effect_slowness: 'Lentidão',
+    sound_mute: 'Silenciar som',
+    sound_unmute: 'Ativar som',
   },
 
   it: {
@@ -1851,6 +1867,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'cuori',
     effect_resistance: 'Resistenza',
     effect_slowness: 'Lentezza',
+    sound_mute: 'Disattiva audio',
+    sound_unmute: 'Attiva audio',
   },
 
   zh: {
@@ -2055,6 +2073,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: '颗心',
     effect_resistance: '抗性提升',
     effect_slowness: '缓慢',
+    sound_mute: '静音',
+    sound_unmute: '开启声音',
   },
 
   ja: {
@@ -2259,6 +2279,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: 'ハート',
     effect_resistance: '耐性',
     effect_slowness: '移動速度低下',
+    sound_mute: 'ミュート',
+    sound_unmute: '音声オン',
   },
 
   ko: {
@@ -2463,6 +2485,8 @@ export const UI_TRANSLATIONS = {
     heart_plural: '하트',
     effect_resistance: '저항',
     effect_slowness: '속도 감소',
+    sound_mute: '음소거',
+    sound_unmute: '소리 켜기',
   }
 };
 

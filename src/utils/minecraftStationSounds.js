@@ -2,10 +2,13 @@
 // Plays authentic game audio files (/sounds/*.ogg) with slight pitch randomization,
 // with graceful fallback to synthesized Web Audio API.
 
+import { isSoundMuted } from './soundEffects';
+
 let audioCtx = null;
 const audioCache = {};
 
 function getAudioContext() {
+  if (isSoundMuted()) return null;
   if (typeof window === 'undefined') return null;
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -20,6 +23,7 @@ function getAudioContext() {
 }
 
 function playAudioFile(src, volume = 0.4, pitchVariance = 0.08, fallback = null) {
+  if (isSoundMuted()) return;
   if (typeof window === 'undefined' || typeof Audio === 'undefined') {
     fallback?.();
     return;

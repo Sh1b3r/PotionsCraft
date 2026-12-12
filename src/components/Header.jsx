@@ -1,5 +1,5 @@
-import React from 'react';
-import { playButtonClickSound } from '../utils/soundEffects';
+import React, { useState } from 'react';
+import { isSoundMuted, setSoundMuted, playButtonClickSound } from '../utils/soundEffects';
 import { useI18n } from '../i18n';
 
 export default function Header({
@@ -11,10 +11,20 @@ export default function Header({
   onOpenDonate,
 }) {
   const { t } = useI18n();
+  const [muted, setMuted] = useState(isSoundMuted);
   const isDarkActive = theme ? theme === 'dark' || theme === 'sculk' : Boolean(isDark);
   const logoDaySrc = '/logo_light.svg';
   const logoDarkSrc = '/logo_dark.svg';
   const currentLogo = isDarkActive ? logoDarkSrc : logoDaySrc;
+
+  const handleToggleSound = () => {
+    const nextMuted = !muted;
+    setSoundMuted(nextMuted);
+    setMuted(nextMuted);
+    if (!nextMuted) {
+      playButtonClickSound();
+    }
+  };
 
   return (
     <header id="header2" className={isDarkActive ? 'dark-theme' : 'light-theme'}>
@@ -57,6 +67,31 @@ export default function Header({
           }}
         >
           {t('donate')}
+        </button>
+        <button
+          type="button"
+          className={`mc-header-achievements-btn mc-header-sound-btn ${muted ? 'is-muted' : ''}`}
+          onClick={handleToggleSound}
+          title={muted ? t('sound_unmute') : t('sound_mute')}
+          aria-label={muted ? t('sound_unmute') : t('sound_mute')}
+          aria-pressed={muted}
+        >
+          <svg
+            className="mc-header-sound-icon"
+            viewBox="0 0 16 16"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            shapeRendering="crispEdges"
+          >
+            {/* Pixel-art Minecraft speaker icon */}
+            <path fill="currentColor" d="M2 6h3v4H2zM5 5h1v6H5zM6 4h1v8H6zM7 3h1v10H7z" />
+            {muted ? (
+              <path fill="#e05a5a" d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM11 9h1v1h-1zM10 10h1v1h-1zM14 5h1v1h-1zM13 6h1v1h-1zM13 9h1v1h-1zM14 10h1v1h-1z" />
+            ) : (
+              <path fill="currentColor" d="M10 6h1v4h-1zM12 4h1v2h-1zM13 6h1v4h-1zM12 10h1v2h-1z" />
+            )}
+          </svg>
         </button>
         <button
           type="button"
