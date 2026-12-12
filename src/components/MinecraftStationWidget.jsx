@@ -22,7 +22,6 @@ import { createPortal } from 'react-dom';
 import BedrockStationView from './BedrockStationView';
 import usePocketInventory from './usePocketInventory';
 import MobileStationShell, { useMobileStation, usePocketSettings } from './MobileStationShell';
-import { WIKI_REAGENTS, WIKI_POTIONS } from '../data/wikiTooltipsData';
 import { BREWING_STAND_DATA } from '../data/brewingStandData';
 import { POTIONS_DATA } from '../data/potionsData';
 import { identifyPotionVariant, TOTAL_VARIANTS_COUNT } from '../data/potionVariantsData';
@@ -643,7 +642,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
     };
   }, []);
 
-  const slotEvents = (type, index, item) => pocketOpen ? { ...pocket.events(type, index), role: 'button', tabIndex: 0, 'aria-label': item?.name || 'Порожній слот' } : ({
+  const slotEvents = (type, index, item) => pocketOpen ? { ...pocket.events(type, index), role: 'button', tabIndex: 0, 'aria-label': (item ? (getItemName(item.itemId || item.id) || item.name) : t('empty_slot')) } : ({
     onContextMenu: event => {
       event.preventDefault();
       event.stopPropagation();

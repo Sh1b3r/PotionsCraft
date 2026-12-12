@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
 import { TooltipTrigger } from './MinecraftTooltip';
+import { playButtonClickSound } from '../utils/soundEffects';
 import { useI18n } from '../i18n';
 
-export default function BaseModifiersTable() {
+export default function BaseModifiersTable({ onSelectModifier }) {
   const { t, lang, getItemName, getPotion, modifierDescriptions } = useI18n();
 
   const rows = useMemo(() => {
@@ -100,7 +101,17 @@ export default function BaseModifiersTable() {
               <tr key={row.key}>
                 <th scope="row" className="table-item-name">
                   <span className="anchor" id={row.anchor}></span>
-                  <a href={`#${row.anchor}`} className="wiki-name-link">{row.name}</a>
+                  <button
+                    type="button"
+                    className="wiki-name-link wiki-name-filter-btn"
+                    title={t('table_filter_hint')}
+                    onClick={() => {
+                      playButtonClickSound();
+                      if (onSelectModifier) onSelectModifier(row.key, row.name);
+                    }}
+                  >
+                    {row.name}
+                  </button>
                 </th>
                 <td className="table-icon-cell">
                   <TooltipTrigger

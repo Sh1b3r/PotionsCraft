@@ -94,7 +94,7 @@ export const UI_TRANSLATIONS = {
     achievements_progress: 'Прогресс:',
     achievements_total_brewed: 'Всего сварено:',
     achievements_close: 'Закрыть',
-    ach_local_brewery_title: 'Местная пивоварня',
+    ach_local_brewery_title: 'Местная зельеварня',
     ach_local_brewery_desc: 'Сварите своё первое зелье в зельеварочной стойке',
     ach_master_alchemist_title: 'Зельеварение',
     ach_master_alchemist_desc: 'Сварите все 19 основных видов зелий',
@@ -224,6 +224,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Наверх',
     card_copy_link: 'Скопировать ссылку на зелье',
     card_link_copied: 'Ссылка скопирована!',
+    ach_export: 'Экспорт',
+    ach_import: 'Импорт',
+    ach_reset: 'Сбросить',
+    ach_reset_confirm: 'Точно сбросить весь прогресс достижений?',
+    ach_exported: 'Прогресс сохранён в файл!',
+    ach_imported: 'Прогресс импортирован!',
+    ach_import_error: 'Неверный файл сохранения',
+    table_filter_hint: 'Нажмите, чтобы отфильтровать зелья',
   },
 
   uk: {
@@ -433,6 +441,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Догори',
     card_copy_link: 'Скопіювати посилання на зілля',
     card_link_copied: 'Посилання скопійовано!',
+    ach_export: 'Експорт',
+    ach_import: 'Імпорт',
+    ach_reset: 'Скинути',
+    ach_reset_confirm: 'Точно скинути весь прогрес досягнень?',
+    ach_exported: 'Прогрес збережено у файл!',
+    ach_imported: 'Прогрес імпортовано!',
+    ach_import_error: 'Некоректний файл збереження',
+    table_filter_hint: 'Натисніть, щоб відфільтрувати зілля',
   },
 
   en: {
@@ -642,6 +658,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Back to top',
     card_copy_link: 'Copy link to potion',
     card_link_copied: 'Link copied!',
+    ach_export: 'Export',
+    ach_import: 'Import',
+    ach_reset: 'Reset',
+    ach_reset_confirm: 'Reset all advancement progress?',
+    ach_exported: 'Progress exported to file!',
+    ach_imported: 'Progress imported!',
+    ach_import_error: 'Invalid save file',
+    table_filter_hint: 'Click to filter potions',
   },
 
   de: {
@@ -851,6 +875,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Nach oben',
     card_copy_link: 'Link zum Trank kopieren',
     card_link_copied: 'Link kopiert!',
+    ach_export: 'Exportieren',
+    ach_import: 'Importieren',
+    ach_reset: 'Zurücksetzen',
+    ach_reset_confirm: 'Gesamten Fortschritt zurücksetzen?',
+    ach_exported: 'Fortschritt exportiert!',
+    ach_imported: 'Fortschritt importiert!',
+    ach_import_error: 'Ungültige Speicherdatei',
+    table_filter_hint: 'Klicken, um Tränke zu filtern',
   },
 
   fr: {
@@ -930,9 +962,9 @@ export const UI_TRANSLATIONS = {
     achievements_progress: 'Progression :',
     achievements_total_brewed: 'Total concocté :',
     achievements_close: 'Fermer',
-    ach_local_brewery_title: 'Distillerie locale',
+    ach_local_brewery_title: 'Apprenti chimiste',
     ach_local_brewery_desc: 'Concoctez votre première potion dans un alambic',
-    ach_master_alchemist_title: 'Apprenti chimiste',
+    ach_master_alchemist_title: 'Maître brasseur',
     ach_master_alchemist_desc: 'Concoctez les 19 types de potions de base',
     ach_true_alchemist_title: 'Véritable alchimiste',
     ach_true_alchemist_desc: 'Concoctez une potion manuellement sans chargement rapide',
@@ -1060,6 +1092,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Haut de page',
     card_copy_link: 'Copier le lien de la potion',
     card_link_copied: 'Lien copié !',
+    ach_export: 'Exporter',
+    ach_import: 'Importer',
+    ach_reset: 'Réinitialiser',
+    ach_reset_confirm: 'Réinitialiser toute la progression ?',
+    ach_exported: 'Progression exportée !',
+    ach_imported: 'Progression importée !',
+    ach_import_error: 'Fichier de sauvegarde invalide',
+    table_filter_hint: 'Cliquez pour filtrer les potions',
   },
 
   es: {
@@ -1269,6 +1309,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Volver arriba',
     card_copy_link: 'Copiar enlace de la poción',
     card_link_copied: '¡Enlace copiado!',
+    ach_export: 'Exportar',
+    ach_import: 'Importar',
+    ach_reset: 'Restablecer',
+    ach_reset_confirm: '¿Restablecer todo el progreso?',
+    ach_exported: '¡Progreso exportado!',
+    ach_imported: '¡Progreso importado!',
+    ach_import_error: 'Archivo de guardado no válido',
+    table_filter_hint: 'Haz clic para filtrar pociones',
   },
 
   pl: {
@@ -1348,7 +1396,7 @@ export const UI_TRANSLATIONS = {
     achievements_progress: 'Postęp:',
     achievements_total_brewed: 'Łącznie uwarzono:',
     achievements_close: 'Zamknij',
-    ach_local_brewery_title: 'Miejscowy browar',
+    ach_local_brewery_title: 'Lokalny browar',
     ach_local_brewery_desc: 'Uwarz swoją pierwszą miksturę w statywie alchemicznym',
     ach_master_alchemist_title: 'Początkujący alchemik',
     ach_master_alchemist_desc: 'Uwarz wszystkie 19 podstawowych rodzajów mikstur',
@@ -1478,6 +1526,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Na górę',
     card_copy_link: 'Kopiuj link do mikstury',
     card_link_copied: 'Link skopiowany!',
+    ach_export: 'Eksportuj',
+    ach_import: 'Importuj',
+    ach_reset: 'Resetuj',
+    ach_reset_confirm: 'Czy na pewno zresetować cały postęp?',
+    ach_exported: 'Postęp wyeksportowany!',
+    ach_imported: 'Postęp zaimportowany!',
+    ach_import_error: 'Nieprawidłowy plik zapisu',
+    table_filter_hint: 'Kliknij, aby przefiltrować mikstury',
   },
 
   pt: {
@@ -1557,7 +1613,7 @@ export const UI_TRANSLATIONS = {
     achievements_progress: 'Progresso:',
     achievements_total_brewed: 'Total criado:',
     achievements_close: 'Fechar',
-    ach_local_brewery_title: 'Alambique local',
+    ach_local_brewery_title: 'Boticário local',
     ach_local_brewery_desc: 'Crie sua primeira poção no suporte de poções',
     ach_master_alchemist_title: 'Aprendiz de boticário',
     ach_master_alchemist_desc: 'Crie os 19 tipos básicos de poções',
@@ -1687,6 +1743,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Voltar ao topo',
     card_copy_link: 'Copiar link da poção',
     card_link_copied: 'Link copiado!',
+    ach_export: 'Exportar',
+    ach_import: 'Importar',
+    ach_reset: 'Redefinir',
+    ach_reset_confirm: 'Redefinir todo o progresso?',
+    ach_exported: 'Progresso exportado!',
+    ach_imported: 'Progresso importado!',
+    ach_import_error: 'Arquivo de salvamento inválido',
+    table_filter_hint: 'Clique para filtrar poções',
   },
 
   it: {
@@ -1896,6 +1960,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'Torna su',
     card_copy_link: 'Copia link alla pozione',
     card_link_copied: 'Link copiato!',
+    ach_export: 'Esporta',
+    ach_import: 'Importa',
+    ach_reset: 'Ripristina',
+    ach_reset_confirm: 'Ripristinare tutti i progressi?',
+    ach_exported: 'Progressi esportati!',
+    ach_imported: 'Progressi importati!',
+    ach_import_error: 'File di salvataggio non valido',
+    table_filter_hint: 'Clicca per filtrare le pozioni',
   },
 
   zh: {
@@ -2105,6 +2177,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: '返回顶部',
     card_copy_link: '复制药水链接',
     card_link_copied: '链接已复制！',
+    ach_export: '导出',
+    ach_import: '导入',
+    ach_reset: '重置',
+    ach_reset_confirm: '确定要重置所有进度吗？',
+    ach_exported: '进度已导出到文件！',
+    ach_imported: '进度已导入！',
+    ach_import_error: '无效的存档文件',
+    table_filter_hint: '点击筛选药水',
   },
 
   ja: {
@@ -2184,7 +2264,7 @@ export const UI_TRANSLATIONS = {
     achievements_progress: '進捗：',
     achievements_total_brewed: '総醸造数：',
     achievements_close: '閉じる',
-    ach_local_brewery_title: '町の薬局',
+    ach_local_brewery_title: '町の薬屋さん',
     ach_local_brewery_desc: '醸造台でポーションを醸造する',
     ach_master_alchemist_title: 'ポーション醸造士',
     ach_master_alchemist_desc: '基本の19種類のポーションをすべて醸造する',
@@ -2314,6 +2394,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: 'トップへ戻る',
     card_copy_link: 'ポーションのリンクをコピー',
     card_link_copied: 'コピーしました！',
+    ach_export: 'エクスポート',
+    ach_import: 'インポート',
+    ach_reset: 'リセット',
+    ach_reset_confirm: 'すべての進捗をリセットしますか？',
+    ach_exported: '進捗をファイルに保存しました！',
+    ach_imported: '進捗をインポートしました！',
+    ach_import_error: '無効なセーブファイルです',
+    table_filter_hint: 'クリックしてポーションを絞り込む',
   },
 
   ko: {
@@ -2523,6 +2611,14 @@ export const UI_TRANSLATIONS = {
     scroll_to_top: '맨 위로',
     card_copy_link: '물약 링크 복사',
     card_link_copied: '링크 복사됨!',
+    ach_export: '내보내기',
+    ach_import: '가져오기',
+    ach_reset: '초기화',
+    ach_reset_confirm: '모든 발전 과제 진행도를 초기화할까요?',
+    ach_exported: '진행도가 파일로 저장되었습니다!',
+    ach_imported: '진행도를 불러왔습니다!',
+    ach_import_error: '잘못된 저장 파일입니다',
+    table_filter_hint: '클릭하여 물약 필터링',
   }
 };
 
@@ -2654,7 +2750,7 @@ export const ITEM_NAMES = {
     zh: '水瓶', ja: '水入り瓶', ko: '물병'
   },
   awkward_potion: {
-    ru: 'Неловкое зелье', uk: 'Незграбне зілля', en: 'Awkward Potion', de: 'Seltsamer Trank', fr: 'Potion étrange',
+    ru: 'Грубое зелье', uk: 'Незграбне зілля', en: 'Awkward Potion', de: 'Seltsamer Trank', fr: 'Potion étrange',
     es: 'Poción rara', pl: 'Kłopotliwa mikstura', pt: 'Poção Estranha', it: 'Pozione strana',
     zh: '粗制的药水', ja: '奇妙なポーション', ko: '어색한 물약'
   },
@@ -2664,12 +2760,12 @@ export const ITEM_NAMES = {
     zh: '浓稠的药水', ja: '濃厚なポーション', ko: '진한 물약'
   },
   mundane_potion: {
-    ru: 'Примитивное зелье', uk: 'Звичайне зілля', en: 'Mundane Potion', de: 'Gewöhnlicher Trank', fr: 'Potion banale',
+    ru: 'Заурядное зелье', uk: 'Звичайне зілля', en: 'Mundane Potion', de: 'Gewöhnlicher Trank', fr: 'Potion banale',
     es: 'Poción vulgar', pl: 'Zwyczajna mikstura', pt: 'Poção Comum', it: 'Pozione ordinaria',
     zh: '平凡的药水', ja: '平凡なポーション', ko: '평범한 물약'
   },
   slime_ball: {
-    ru: 'Слизистый шар', uk: 'Слизистий шар', en: 'Slimeball', de: 'Schleimball', fr: 'Boule de slime',
+    ru: 'Сгусток слизи', uk: 'Слизова кулька', en: 'Slimeball', de: 'Schleimball', fr: 'Boule de slime',
     es: 'Bola de slime', pl: 'Kulka śluzu', pt: 'Bola de Slime', it: 'Palla di slime',
     zh: '粘液球', ja: 'スライムボール', ko: '슬라임 볼'
   },
@@ -2719,7 +2815,7 @@ export const ITEM_NAMES = {
     zh: '玻璃板', ja: 'ガラス板', ko: '유리판'
   },
   glowstone_block: {
-    ru: 'Светящийся камень', uk: 'Світловий камінь', en: 'Glowstone', de: 'Leuchstein', fr: 'Pierre lumineuse',
+    ru: 'Светокамень', uk: 'Світлокамінь', en: 'Glowstone', de: 'Leuchstein', fr: 'Pierre lumineuse',
     es: 'Piedra luminosa', pl: 'Jasnokamień', pt: 'Pedra Luminosa', it: 'Pietra luminosa',
     zh: '荧石', ja: 'グロウストーン', ko: '발광석'
   },
@@ -2784,7 +2880,7 @@ export const ITEM_NAMES = {
     zh: '红石火把', ja: 'レッドストーントーチ', ko: '레드스톤 횃불'
   },
   sculk_catalyst: {
-    ru: 'Катализатор sculk', uk: 'Каталізатор sculk', en: 'Sculk Catalyst', de: 'Sculk-Katalysator', fr: 'Catalyseur sculk',
+    ru: 'Скалковый катализатор', uk: 'Скалковий каталізатор', en: 'Sculk Catalyst', de: 'Sculk-Katalysator', fr: 'Catalyseur sculk',
     es: 'Catalizador de sculk', pl: 'Katalizator sculk', pt: 'Catalisador de Sculk', it: 'Catalizzatore sculk',
     zh: '幽匿催发体', ja: 'スカルクカタリスト', ko: '스컬크 촉매'
   },
@@ -2839,7 +2935,7 @@ export const ITEM_NAMES = {
     zh: '伤害药水', ja: '即時ダメージのポーション', ko: '피해의 물약'
   },
   potion_healing: {
-    ru: 'Зелье лечения', uk: 'Зілля лікування', en: 'Potion of Healing', de: 'Heiltrank', fr: 'Potion de soin',
+    ru: 'Зелье исцеления', uk: 'Зілля лікування', en: 'Potion of Healing', de: 'Heiltrank', fr: 'Potion de soin',
     es: 'Poción de curación', pl: 'Mikstura leczenia', pt: 'Poção de Cura', it: 'Pozione di cura',
     zh: '治疗药水', ja: '即時回復のポーション', ko: '치유의 물약'
   },
@@ -2864,12 +2960,12 @@ export const ITEM_NAMES = {
     zh: '夜视药水', ja: '暗視のポーション', ko: '야간 투시의 물약'
   },
   potion_oozing: {
-    ru: 'Зелье просачивания', uk: 'Зілля просочення', en: 'Potion of Oozing', de: 'Trank des Schleimens', fr: 'Potion de suintement',
+    ru: 'Зелье слизистости', uk: 'Зілля просочення', en: 'Potion of Oozing', de: 'Trank des Schleimens', fr: 'Potion de suintement',
     es: 'Poción de exudación', pl: 'Mikstura sączenia', pt: 'Poção de Escorrimento', it: 'Pozione di essudazione',
     zh: '渗出药水', ja: '染み出しのポーション', ko: '삼출의 물약'
   },
   potion_poison: {
-    ru: 'Зелье яда', uk: 'Зілля отрути', en: 'Potion of Poison', de: 'Gifttrank', fr: 'Potion de poison',
+    ru: 'Зелье отравления', uk: 'Зілля отрути', en: 'Potion of Poison', de: 'Gifttrank', fr: 'Potion de poison',
     es: 'Poción de veneno', pl: 'Mikstura trucizny', pt: 'Poção de Veneno', it: 'Pozione di veleno',
     zh: '毒药水', ja: '毒のポーション', ko: '독의 물약'
   },
@@ -2879,7 +2975,7 @@ export const ITEM_NAMES = {
     zh: '再生药水', ja: '再生のポーション', ko: '재생의 물약'
   },
   potion_slow_falling: {
-    ru: 'Зелье медленного падения', uk: 'Зілля повільного падіння', en: 'Potion of Slow Falling', de: 'Trank des sanften Falls', fr: 'Potion de chute lente',
+    ru: 'Зелье плавного падения', uk: 'Зілля повільного падіння', en: 'Potion of Slow Falling', de: 'Trank des sanften Falls', fr: 'Potion de chute lente',
     es: 'Poción de caída lenta', pl: 'Mikstura powolnego opadania', pt: 'Poção de Queda Lenta', it: 'Pozione di caduta lenta',
     zh: '缓降药水', ja: '低速落下のポーション', ko: '천천히 내려앉기의 물약'
   },
@@ -2894,17 +2990,17 @@ export const ITEM_NAMES = {
     zh: '力量药水', ja: '力のポーション', ko: '힘의 물약'
   },
   potion_swiftness: {
-    ru: 'Зелье скорости', uk: 'Зілля швидкості', en: 'Potion of Swiftness', de: 'Trank der Schnelligkeit', fr: 'Potion de rapidité',
+    ru: 'Зелье стремительности', uk: 'Зілля швидкості', en: 'Potion of Swiftness', de: 'Trank der Schnelligkeit', fr: 'Potion de rapidité',
     es: 'Poción de velocidad', pl: 'Mikstura szybkości', pt: 'Poção de Velocidade', it: 'Pozione di velocità',
     zh: '迅捷药水', ja: '移動速度上昇のポーション', ko: '이동 속도 증가의 물약'
   },
   potion_turtle_master: {
-    ru: 'Зелье повелителя черепах', uk: 'Зілля повелителя черепах', en: 'Potion of the Turtle Master', de: 'Trank des Schildkrötenmeister', fr: 'Potion du maître tortue',
+    ru: 'Зелье черепашьей мощи', uk: 'Зілля повелителя черепах', en: 'Potion of the Turtle Master', de: 'Trank des Schildkrötenmeister', fr: 'Potion du maître tortue',
     es: 'Poción del maestro tortuga', pl: 'Mikstura mistrza żółwi', pt: 'Poção do Mestre das Tartarugas', it: 'Pozione del maestro tartaruga',
     zh: '神龟药水', ja: '亀の達人のポーション', ko: '거북 명인의 물약'
   },
   potion_water_breathing: {
-    ru: 'Зелье водного дыхания', uk: 'Зілля дихання під водою', en: 'Potion of Water Breathing', de: 'Trank der Wasseratmung', fr: 'Potion de respiration aquatique',
+    ru: 'Зелье подводного дыхания', uk: 'Зілля дихання під водою', en: 'Potion of Water Breathing', de: 'Trank der Wasseratmung', fr: 'Potion de respiration aquatique',
     es: 'Poción de respiración acuática', pl: 'Mikstura oddychania pod wodą', pt: 'Poção de Respiração Subaquática', it: 'Pozione di respirazione acquatica',
     zh: '水下呼吸药水', ja: '水中呼吸のポーション', ko: '수중 호흡의 물약'
   },
@@ -2919,7 +3015,7 @@ export const ITEM_NAMES = {
     zh: '织网药水', ja: '製網のポーション', ko: '직조의 물약'
   },
   potion_wind_charging: {
-    ru: 'Зелье ветряного заряда', uk: 'Зілля вітрового заряду', en: 'Potion of Wind Charging', de: 'Trank der Windaufladung', fr: 'Potion de charge de vent',
+    ru: 'Зелье ветрозаряда', uk: 'Зілля вітрового заряду', en: 'Potion of Wind Charging', de: 'Trank der Windaufladung', fr: 'Potion de charge de vent',
     es: 'Poción de carga de viento', pl: 'Mikstura ładowania wiatrem', pt: 'Poção de Carga de Vento', it: 'Pozione di carica del vento',
     zh: '风力充能药水', ja: 'ウィンドチャージのポーション', ko: '바람 충전의 물약'
   }
@@ -3180,7 +3276,7 @@ export const POTIONS_LOCALIZED = {
     ko: { name: '바람 충전의 물약', nominative: '바람 충전', effect: '바람 충전' },
   },
   turtle_master: {
-    ru: { name: 'Зелье Черепашьей Мощи', nominative: 'Черепашья мощь', effect: 'Замедление и Стойкость' },
+    ru: { name: 'Зелье черепашьей мощи', nominative: 'Черепашья мощь', effect: 'Замедление и Стойкость' },
     uk: { name: 'Зілля майстра черепах', nominative: 'Майстер черепах', effect: 'Повільність і Опір' },
     en: { name: 'Potion of the Turtle Master', nominative: 'Turtle Master', effect: 'Slowness & Resistance' },
     de: { name: 'Trank des Schildkrötenmeisters', nominative: 'Schildkrötenmeister', effect: 'Langsamkeit & Resistenz' },

@@ -5192,3 +5192,72 @@ body.light-theme .mc-pocket-split>input {
   transform: translateY(1px);
   box-shadow: inset 2px 2px 0 #555555, inset -2px -2px 0 #ffffff;
 }
+
+/* =========================================
+   Achievements Footer Actions, Filter Button & A11y Polish
+   ========================================= */
+.mc-achievements-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mc-ach-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-ach-util-btn {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.mc-ach-reset-btn.is-confirm {
+  background-color: #b52b2b !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+.mc-ach-status-msg {
+  font-family: 'Minecraft', monospace, sans-serif;
+  font-size: 11px;
+  color: #3a7a08;
+}
+
+.dark-theme .mc-ach-status-msg {
+  color: #54dfcd;
+}
+
+.wiki-name-filter-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Keyboard focus-visible rings for A11y */
+:is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid #ffd54f;
+  outline-offset: 2px;
+}
+
+.dark-theme :is(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--sculk-glow, #54dfcd);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .gradient-layer,
+  .shooting-star {
+    animation: none !important;
+  }
+}

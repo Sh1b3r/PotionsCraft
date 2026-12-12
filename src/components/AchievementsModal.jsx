@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { POTIONS_DATA } from '../data/potionsData';
 import { POTION_VARIANTS, TOTAL_VARIANTS_COUNT, getVariantStats } from '../data/potionVariantsData';
 import { playButtonClickSound } from '../utils/soundEffects';
@@ -66,6 +66,102 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
   const [baseFilter, setBaseFilter] = useState('all'); // 'all' | 'brewed' | 'remaining'
   const [variantStatusFilter, setVariantStatusFilter] = useState('all'); // 'all' | 'brewed' | 'remaining'
   const [variantTypeFilter, setVariantTypeFilter] = useState('all'); // 'all' | 'regular' | 'splash' | 'lingering' | 'extended' | 'level2'
+  const [statusMessage, setStatusMessage] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const fileInputRef = useRef(null);
+
+  const showTempStatus = (msg) => {
+    setStatusMessage(msg);
+    setTimeout(() => setStatusMessage(''), 2600);
+  };
+
+  const handleExportProgress = () => {
+    playButtonClickSound();
+    try {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: getAchievementsState(),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'potionscraft-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showTempStatus(t('ach_exported'));
+    } catch {}
+  };
+
+  const handleImportFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        const d = parsed?.data || parsed;
+        if (!d || typeof d !== 'object' || !Array.isArray(d.brewedVariants)) {
+          showTempStatus(t('ach_import_error'));
+          return;
+        }
+        localStorage.setItem('potionscraft_total_potions_brewed', String(Number(d.totalBrewed) || 0));
+        localStorage.setItem('potionscraft_brewed_potions_history', JSON.stringify(Array.isArray(d.history) ? d.history : []));
+        localStorage.setItem('potionscraft_manual_brewed_potions', JSON.stringify(Array.isArray(d.manualBrewed) ? d.manualBrewed : []));
+        localStorage.setItem('potionscraft_brewed_variants', JSON.stringify(d.brewedVariants));
+        const achObj = {
+          local_brewery: Boolean(d.hasLocalBrewery),
+          master_alchemist: Boolean(d.hasMasterAlchemist),
+          true_alchemist: Boolean(d.hasTrueAlchemist),
+          potion_overlord: Boolean(d.hasPotionOverlord),
+        };
+        localStorage.setItem('potionscraft_achievements', JSON.stringify(achObj));
+        localStorage.setItem('potionscraft_achievement_local_brewery', String(achObj.local_brewery));
+        localStorage.setItem('potionscraft_achievement_master_alchemist', String(achObj.master_alchemist));
+        localStorage.setItem('potionscraft_achievement_true_alchemist', String(achObj.true_alchemist));
+        localStorage.setItem('potionscraft_achievement_potion_overlord', String(achObj.potion_overlord));
+        setData(getAchievementsState());
+        playButtonClickSound();
+        showTempStatus(t('ach_imported'));
+      } catch {
+        showTempStatus(t('ach_import_error'));
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleResetProgress = () => {
+    playButtonClickSound();
+    if (!confirmReset) {
+      setConfirmReset(true);
+      setTimeout(() => setConfirmReset(false), 4000);
+      return;
+    }
+    const keysToRemove = [
+      'potionscraft_achievements',
+      'potionscraft_achievement_local_brewery',
+      'potionscraft_achievement_local_brew',
+      'potionscraft_achievement_mistseva_brovarnya',
+      'potionscraft_achievement_master_alchemist',
+      'potionscraft_achievement_master_zillya',
+      'potionscraft_achievement_potion_master',
+      'potionscraft_achievement_master_potion',
+      'potionscraft_achievement_true_alchemist',
+      'potionscraft_achievement_potion_overlord',
+      'potionscraft_achievement_volodar_zillyavarinnya',
+      'potionscraft_total_potions_brewed',
+      'potionscraft_brewed_potions_history',
+      'potionscraft_manual_brewed_potions',
+      'potionscraft_brewed_variants',
+    ];
+    try {
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    setConfirmReset(false);
+    setData(getAchievementsState());
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -526,6 +622,43 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
 
         {/* Footer */}
         <div className="mc-achievements-footer">
+          <div className="mc-ach-footer-actions">
+            <button
+              type="button"
+              className="mc-brewing-ref-btn mc-ach-util-btn"
+              onClick={handleExportProgress}
+            >
+              {t('ach_export')}
+            </button>
+            <button
+              type="button"
+              className="mc-brewing-ref-btn mc-ach-util-btn"
+              onClick={() => {
+                playButtonClickSound();
+                fileInputRef.current?.click();
+              }}
+            >
+              {t('ach_import')}
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportFile}
+              style={{ display: 'none' }}
+              aria-hidden="true"
+            />
+            <button
+              type="button"
+              className={`mc-brewing-ref-btn mc-ach-util-btn mc-ach-reset-btn ${confirmReset ? 'is-confirm' : ''}`}
+              onClick={handleResetProgress}
+            >
+              {confirmReset ? t('ach_reset_confirm') : t('ach_reset')}
+            </button>
+            {statusMessage && (
+              <span className="mc-ach-status-msg" role="status">{statusMessage}</span>
+            )}
+          </div>
           <button
             type="button"
             className="mc-brewing-ref-btn mc-ach-done-btn"

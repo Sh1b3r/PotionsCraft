@@ -266,7 +266,16 @@ export default function App() {
             id="body21"
           >
             {/* Base ingredients & modifiers table replacing the old note */}
-            <BaseModifiersTable />
+            <BaseModifiersTable
+              onSelectModifier={(key, name) => {
+                setSelectedCategory('all');
+                setSearchQuery(key === 'fermented_spider_eye' ? name : '');
+                const targetEl = document.querySelector('.search-system-container');
+                if (targetEl) {
+                  targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+            />
 
             {/* Comprehensive Search & Filter System */}
             <PotionSearch

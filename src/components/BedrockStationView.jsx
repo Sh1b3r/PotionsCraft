@@ -82,7 +82,7 @@ export default function BedrockStationView({ inventory, grid, output, brewingSta
           </>}
       </section>
       <div className="mc-pocket-stations">
-        <nav className="mc-pocket-tabs" aria-label="Stations">
+        <nav className="mc-pocket-tabs" aria-label={t('station_mobile_launch')}>
           <button type="button" aria-pressed={tab === 'brewing'} onClick={() => changeTab('brewing')}>{t('pocket_brewing_tab')}</button>
           <button type="button" aria-pressed={tab === 'crafting'} onClick={() => changeTab('crafting')}>{t('pocket_crafting_tab')}</button>
         </nav>

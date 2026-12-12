@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://potions-craft.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=healing</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=fire_resistance</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=regeneration</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=strength</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=swiftness</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=night_vision</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=invisibility</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=water_breathing</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=leaping</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=slow_falling</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=poison</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=weakness</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=harming</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=slowness</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=oozing</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=weaving</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=infestation</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=wind_charging</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=turtle_master</loc><priority>0.8</priority></url>
+</urlset>

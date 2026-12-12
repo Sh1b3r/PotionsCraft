@@ -138,7 +138,7 @@ export default function MobileStationShell({
             <label
               className="switch mc-mobile-theme-switch"
               title={currentIsDark ? t('toggle_to_light') : t('toggle_to_dark')}
-              aria-label="Theme switch"
+              aria-label={currentIsDark ? t('toggle_to_light') : t('toggle_to_dark')}
             >
               <input
                 className="toggle"
