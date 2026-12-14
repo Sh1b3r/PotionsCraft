@@ -44,7 +44,7 @@ export const MINECRAFT_ITEMS = {
 
   },
   slime_ball: {
-    id: 'slime_ball', name: 'Слизистый шар',
+    id: 'slime_ball', name: 'Сгусток слизи',
     sprite: '/items/slime_ball.png', maxStack: 64,
 
   },
@@ -183,7 +183,7 @@ export const MINECRAFT_ITEMS = {
 
   // Brewed Potions
   mundane_potion: {
-    id: 'mundane_potion', name: 'Примитивное зелье', sprite: '/items/water_bottle.png',
+    id: 'mundane_potion', name: 'Заурядное зелье', sprite: '/items/water_bottle.png',
     maxStack: 1, isPotion: true,
   },
   thick_potion: {
@@ -192,7 +192,7 @@ export const MINECRAFT_ITEMS = {
   },
   awkward_potion: {
     id: 'awkward_potion',
-    name: 'Неловкое зелье',
+    name: 'Грубое зелье',
     sprite: '/items/water_bottle.png',
     maxStack: 1,
     isPotion: true,

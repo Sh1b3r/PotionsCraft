@@ -75,48 +75,96 @@ export function I18nProvider({ children }) {
     };
   }, [lang]);
 
-  const getPotion = useMemo(() => {
-    return (potionId) => {
-      const base = POTIONS_DATA.find((p) => p.id === potionId);
+  const localizePotion = useMemo(() => {
+    const INGREDIENT_KEYS = {
+      healing: 'glistering_melon',
+      fire_resistance: 'magma_cream',
+      regeneration: 'ghast_tear',
+      strength: 'blaze_powder',
+      swiftness: 'sugar',
+      night_vision: 'golden_carrot',
+      invisibility: 'fermented_spider_eye',
+      water_breathing: 'pufferfish',
+      leaping: 'rabbit_foot',
+      slow_falling: 'phantom_membrane',
+      poison: 'spider_eye',
+      weakness: 'fermented_spider_eye',
+      harming: 'fermented_spider_eye',
+      slowness: 'fermented_spider_eye',
+      oozing: 'slime_block',
+      weaving: 'cobweb',
+      infestation: 'stone',
+      wind_charging: 'breeze_rod',
+      turtle_master: 'turtle_shell',
+    };
+
+    return (base) => {
       if (!base) return null;
+      const loc = POTIONS_LOCALIZED[base.id]?.[lang] ||
+        POTIONS_LOCALIZED[base.id]?.en ||
+        POTIONS_LOCALIZED[base.id]?.uk || {};
 
-      const loc = POTIONS_LOCALIZED[potionId]?.[lang] ||
-        POTIONS_LOCALIZED[potionId]?.en ||
-        POTIONS_LOCALIZED[potionId]?.uk || {};
+      const baseItemLoc = getItemName(base.id === 'weakness' ? 'water_bottle' : 'awkward_potion');
+      const ingredientKey = INGREDIENT_KEYS[base.id] || base.ingredient;
+      const ingredientItemLoc = getItemName(ingredientKey);
+      const effectName = loc.effect || base.effectName;
 
-      const baseItemLoc = getItemName(base.id === 'turtle_master' ? 'awkward_potion' : (base.base?.toLowerCase().includes('water') ? 'water_bottle' : 'awkward_potion'));
-      const ingredientItemLoc = getItemName(base.ingredient);
+      // Localize instant duration and upgrade strings cleanly for all 12 languages
+      const isInstant = base.duration === 'Миттєво' || base.duration === 'Instant';
+      const localizedDuration = isInstant ? t('card_instant') : base.duration;
+
+      let localizedUpgrades = base.upgrades;
+      if (base.upgrades) {
+        const nextUpgrades = { ...base.upgrades };
+        if (base.id === 'turtle_master') {
+          if (nextUpgrades.redstone) {
+            nextUpgrades.redstone = `${t('effect_slowness')} IV / ${t('effect_resistance')} III (0:40)`;
+          }
+          if (nextUpgrades.glowstone) {
+            nextUpgrades.glowstone = `${t('effect_slowness')} VI / ${t('effect_resistance')} IV (0:20)`;
+          }
+        } else if (nextUpgrades.glowstone) {
+          const glowMap = {
+            healing: `${effectName} II (8 / 4 ${t('heart_plural')})`,
+            regeneration: `${effectName} II (0:22)`,
+            strength: `${effectName} II (+6 / 3 ${t('heart_plural')})`,
+            swiftness: `${effectName} II (+40%)`,
+            leaping: `${effectName} II (1:30)`,
+            poison: `${effectName} II (0:21 [JE] / 0:22 [BE])`,
+            harming: `${effectName} II (12 / 6 ${t('heart_plural')})`,
+            slowness: `${effectName} IV (0:20)`,
+          };
+          if (glowMap[base.id]) {
+            nextUpgrades.glowstone = glowMap[base.id];
+          }
+        }
+        localizedUpgrades = nextUpgrades;
+      }
 
       return {
         ...base,
         name: loc.name || base.name,
-        effectName: loc.effect || base.effectName,
+        effectName,
         nominativeTitle: loc.nominative || loc.effect || loc.name || base.name,
         ingredient: ingredientItemLoc || base.ingredient,
         base: baseItemLoc || base.base,
+        duration: localizedDuration,
+        isInstant,
+        upgrades: localizedUpgrades,
       };
     };
-  }, [lang, getItemName]);
+  }, [lang, t, getItemName]);
+
+  const getPotion = useMemo(() => {
+    return (potionId) => {
+      const base = POTIONS_DATA.find((p) => p.id === potionId);
+      return localizePotion(base);
+    };
+  }, [localizePotion]);
 
   const localizedPotions = useMemo(() => {
-    return POTIONS_DATA.map((potion) => {
-      const loc = POTIONS_LOCALIZED[potion.id]?.[lang] ||
-        POTIONS_LOCALIZED[potion.id]?.en ||
-        POTIONS_LOCALIZED[potion.id]?.uk || {};
-
-      const baseItemLoc = getItemName(potion.id === 'turtle_master' ? 'awkward_potion' : (potion.base?.toLowerCase().includes('water') || potion.base === 'Незграбне зілля' ? 'awkward_potion' : 'water_bottle'));
-      const ingredientItemLoc = getItemName(potion.ingredient);
-
-      return {
-        ...potion,
-        name: loc.name || potion.name,
-        effectName: loc.effect || potion.effectName,
-        nominativeTitle: loc.nominative || loc.effect || loc.name || potion.name,
-        ingredient: ingredientItemLoc || potion.ingredient,
-        base: baseItemLoc || potion.base,
-      };
-    });
-  }, [lang, getItemName]);
+    return POTIONS_DATA.map((potion) => localizePotion(potion));
+  }, [localizePotion]);
 
   const getDeliveryLabel = useMemo(() => {
     return (delivery) => {

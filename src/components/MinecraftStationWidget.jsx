@@ -1454,7 +1454,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
         <>
           <img
             src={fuelSlot.sprite}
-            alt={fuelSlot.name}
+            alt={getItemName(fuelSlot.itemId || fuelSlot.id) || fuelSlot.name}
             className="mc-item-icon"
             draggable="false"
           />
@@ -1487,7 +1487,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
         <>
           <img
             src={brewingIngredient.sprite}
-            alt={brewingIngredient.name}
+            alt={getItemName(brewingIngredient.itemId || brewingIngredient.id) || brewingIngredient.name}
             className="mc-item-icon"
             draggable="false"
           />
@@ -1530,7 +1530,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
             <>
               <img
                 src={bottle.sprite}
-                alt={bottle.name}
+                alt={getItemName(bottle.itemId || bottle.id) || bottle.name}
                 className="mc-item-icon"
                 draggable="false"
               />
@@ -1611,7 +1611,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                               <>
                                 <img
                                   src={slotItem.sprite}
-                                  alt={slotItem.name}
+                                  alt={getItemName(slotItem.itemId || slotItem.id) || slotItem.name}
                                   className="mc-item-icon"
                                   draggable="false"
                                 />
@@ -1658,7 +1658,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                               <img
                                 key={`out-${craftingOutput.itemId}`}
                                 src={craftingOutput.sprite}
-                                alt={craftingOutput.name}
+                                alt={getItemName(craftingOutput.itemId || craftingOutput.id) || craftingOutput.name}
                                 className="mc-item-icon"
                                 draggable="false"
                               />
@@ -1693,7 +1693,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                           <>
                             <img
                               src={slotItem.sprite}
-                              alt={slotItem.name}
+                              alt={getItemName(slotItem.itemId || slotItem.id) || slotItem.name}
                               className="mc-item-icon"
                               draggable="false"
                             />
@@ -1727,7 +1727,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                             <>
                               <img
                                 src={slotItem.sprite}
-                                alt={slotItem.name}
+                                alt={getItemName(slotItem.itemId || slotItem.id) || slotItem.name}
                                 className="mc-item-icon"
                                 draggable="false"
                               />
@@ -1750,7 +1750,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                     className="mc-floating-held-item"
                     style={{ left: mousePos.x, top: mousePos.y }}
                   >
-                    <img src={heldItem.sprite} alt={heldItem.name} />
+                    <img src={heldItem.sprite} alt={getItemName(heldItem.itemId || heldItem.id) || heldItem.name} />
                     {heldItem.count > 1 && (
                       <span className="mc-held-count">
                         {heldItem.count}

@@ -148,10 +148,14 @@ export default function App() {
     document.body.className = isDark ? 'dark-theme' : 'light-theme';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
 
-    // Update favicon to Potion of Swiftness SVG from dark theme
+    // Keep favicon and mobile theme-color meta synced with active theme
     const favicon = document.getElementById('favicon') || document.querySelector("link[rel*='icon']");
     if (favicon) {
-      favicon.href = '/logo_dark.svg';
+      favicon.href = isDark ? logoSculkSrc : logoDaySrc;
+    }
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#071e27' : '#c6c6c6');
     }
   }, [theme, isDark]);
 

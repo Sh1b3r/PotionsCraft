@@ -47,7 +47,7 @@ const MC_SHADOWS = {
  * matching Minecraft Wiki minetip.js parsing
  */
 function renderFormattedLines(rawText, defaultColor = '#ffffff') {
-  if (!rawText) return null;
+  if (typeof rawText !== 'string' || !rawText) return null;
 
   // Split into lines by \n or / (Minecraft Wiki minetip line break delimiter)
   const lines = rawText.includes('\n')
@@ -205,11 +205,12 @@ export function TooltipProvider({ children }) {
         updatePosition(e.clientX, e.clientY);
       }
     };
-    window.addEventListener('mousemove', handleMove, { passive: true });
+    const handleScroll = () => setTooltip(null);
     window.addEventListener('pointermove', handleMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -347,16 +348,17 @@ export function TooltipTrigger({ as: Tag = 'div', title, subtitle, lore, color, 
     <Tag
       className={`mc-tooltip-trigger ${className}`}
       style={style}
+      onPointerEnter={(e) => {
+        if (title || subtitle || lore) {
+          showTooltip({ title, subtitle, lore, color, extra }, e);
+        }
+      }}
       onMouseEnter={(e) => {
         if (title || subtitle || lore) {
           showTooltip({ title, subtitle, lore, color, extra }, e);
         }
       }}
-      onMouseMove={(e) => {
-        if (title || subtitle || lore) {
-          showTooltip({ title, subtitle, lore, color, extra }, e);
-        }
-      }}
+      onPointerLeave={hideTooltip}
       onMouseLeave={hideTooltip}
       onClick={(e) => {
         hideTooltip();

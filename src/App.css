@@ -5261,3 +5261,95 @@ body.light-theme .mc-pocket-split>input {
     animation: none !important;
   }
 }
+
+/* =========================================
+   Mobile Overflow & Compact Header Fix (<= 560px)
+   ========================================= */
+html,
+body,
+#body1 {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 850px) {
+  .quick-reagents-row {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+  }
+
+  .mobile-quick-filters {
+    flex-wrap: wrap !important;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  header#header2 {
+    padding: 0 8px !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  header#header2 .headertext {
+    gap: 6px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  header#header2 .logocontainer {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0 !important;
+  }
+
+  header#header2 .logocontainer img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  header#header2 .title {
+    min-width: 0 !important;
+  }
+
+  header#header2 .title h1 {
+    font-size: clamp(0.78rem, 3.7vw, 0.98rem) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  header#header2 .header-right-controls {
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  header#header2 .header-donate-link {
+    padding: 4px 7px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+
+  header#header2 .mc-header-achievements-btn,
+  header#header2 .mc-header-sound-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+  }
+
+  header#header2 .mc-header-adv-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  header#header2 .mc-header-sound-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  header#header2 .switch {
+    transform: scale(0.78);
+    transform-origin: right center;
+    margin-left: -10px;
+  }
+}

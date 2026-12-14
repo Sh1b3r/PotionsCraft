@@ -24,11 +24,17 @@ export default function PotionSearch({
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        inputRef.current?.focus();
-        inputRef.current?.select();
+        e.stopPropagation();
+        requestAnimationFrame(() => {
+          inputRef.current?.focus();
+          inputRef.current?.select();
+        });
       } else if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        inputRef.current?.focus();
+        e.stopPropagation();
+        requestAnimationFrame(() => {
+          inputRef.current?.focus();
+        });
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
@@ -222,7 +228,7 @@ export default function PotionSearch({
           ))}
         </div>
 
-        <div className="search-results-count">
+        <div className="search-results-count" role="status" aria-live="polite">
           {t('search_results_found')}<b>{totalResults}</b>
         </div>
       </div>
