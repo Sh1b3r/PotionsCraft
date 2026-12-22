@@ -31,6 +31,8 @@ export default function MinecraftHearts({
         className="mc-heart-img"
         width="14"
         height="14"
+        loading="lazy"
+        decoding="async"
       />
     );
   }
@@ -47,6 +49,8 @@ export default function MinecraftHearts({
           className="mc-heart-img"
           width="14"
           height="14"
+          loading="lazy"
+          decoding="async"
         />
       );
     }

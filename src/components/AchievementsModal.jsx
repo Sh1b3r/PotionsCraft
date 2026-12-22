@@ -255,7 +255,7 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
         {/* Header */}
         <div className="mc-achievements-header">
           <div className="mc-achievements-header-title">
-            <img src="/items/advancements_book.svg" alt="" className="mc-achievements-title-icon" />
+            <img src="/items/advancements_book.svg" alt="" className="mc-achievements-title-icon" decoding="async" />
             <h2>{t('achievements_title')}</h2>
           </div>
           <button
@@ -295,7 +295,7 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
             {/* 1. Місцева броварня */}
             <div className={`mc-ach-card ${data.hasLocalBrewery ? 'is-unlocked' : 'is-locked'}`}>
               <div className="mc-ach-card-icon-box">
-                <img src="/items/brewing_stand.png" alt={t('ach_local_brewery_title')} />
+                <img src="/items/brewing_stand.png" alt={t('ach_local_brewery_title')} loading="lazy" decoding="async" />
               </div>
               <div className="mc-ach-card-content">
                 <div className="mc-ach-card-name">{t('ach_local_brewery_title')}</div>
@@ -309,7 +309,7 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
             {/* 2. Майстер зілля */}
             <div className={`mc-ach-card ${data.hasMasterAlchemist ? 'is-unlocked' : 'is-locked'}`}>
               <div className="mc-ach-card-icon-box">
-                <img src="/Potion_of_Swiftness_JE3.png" alt={t('ach_master_alchemist_title')} />
+                <img src="/Potion_of_Swiftness_JE3.png" alt={t('ach_master_alchemist_title')} loading="lazy" decoding="async" />
               </div>
               <div className="mc-ach-card-content">
                 <div className="mc-ach-card-name">{t('ach_master_alchemist_title')}</div>
@@ -323,7 +323,7 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
             {/* 3. Істинний зіллєвар */}
             <div className={`mc-ach-card ${isTrueAlchemistComplete ? 'is-unlocked' : 'is-locked'}`}>
               <div className="mc-ach-card-icon-box">
-                <img src="/Potion_of_Healing_JE2_BE2.png" alt={t('ach_true_alchemist_title')} />
+                <img src="/Potion_of_Healing_JE2_BE2.png" alt={t('ach_true_alchemist_title')} loading="lazy" decoding="async" />
               </div>
               <div className="mc-ach-card-content">
                 <div className="mc-ach-card-name">{t('ach_true_alchemist_title')}</div>
@@ -346,6 +346,8 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
               <img
                 src="/Potion_of_the_Turtle_Master_JE3.png"
                 alt={t('ach_potion_overlord_title')}
+                loading="lazy"
+                decoding="async"
                 onError={(e) => { e.currentTarget.src = '/items/brewing_stand.png'; }}
               />
               {isOverlordComplete && <span className="overlord-crown">👑</span>}
@@ -526,6 +528,8 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
                           src={v.sprite}
                           alt={localizedVariantName}
                           className="mc-ach-variant-icon"
+                          loading="lazy"
+                          decoding="async"
                           draggable="false"
                           onError={(e) => { e.currentTarget.src = '/items/water_bottle.png'; }}
                         />
@@ -597,6 +601,8 @@ export default function AchievementsModal({ isOpen, onClose, isDark }) {
                           src={potion.icon}
                           alt={locP.name}
                           className="mc-ach-potion-icon"
+                          loading="lazy"
+                          decoding="async"
                           draggable="false"
                         />
                         {potion.isBrewed && <span className="mc-ach-potion-check" title={t('tag_brewed')}>✓</span>}

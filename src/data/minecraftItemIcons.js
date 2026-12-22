@@ -5,7 +5,7 @@ export const MINECRAFT_ITEMS = {
   glass: {
     id: 'glass',
     name: 'Стекло',
-    sprite: '/items/glass.png',
+    sprite: '/items/glass.webp',
     maxStack: 64,
   },
   stick: {
@@ -388,7 +388,7 @@ export const MINECRAFT_ITEMS = {
   slime_block: {
     id: 'slime_block',
     name: 'Блок слизи',
-    sprite: '/items/slime_block.png',
+    sprite: '/items/slime_block.webp',
     maxStack: 64,
   },
   cobweb: {
@@ -400,7 +400,7 @@ export const MINECRAFT_ITEMS = {
   stone: {
     id: 'stone',
     name: 'Камень',
-    sprite: '/items/stone.png',
+    sprite: '/items/stone.webp',
     maxStack: 64,
   },
   breeze_rod: {
@@ -424,37 +424,37 @@ export const MINECRAFT_ITEMS = {
   sculk_catalyst: {
     id: 'sculk_catalyst',
     name: 'Скалк-катализатор',
-    sprite: '/items/sculk_catalyst.png',
+    sprite: '/items/sculk_catalyst.webp',
     maxStack: 64,
   },
   melon_block: {
     id: 'melon_block',
     name: 'Арбуз',
-    sprite: '/items/melon_block.png',
+    sprite: '/items/melon_block.webp',
     maxStack: 64,
   },
   glass_pane: {
     id: 'glass_pane',
     name: 'Стеклянная панель',
-    sprite: '/items/glass_pane.png',
+    sprite: '/items/glass_pane.webp',
     maxStack: 64,
   },
   gold_block: {
     id: 'gold_block',
     name: 'Блок золота',
-    sprite: '/items/gold_block.png',
+    sprite: '/items/gold_block.webp',
     maxStack: 64,
   },
   redstone_block: {
     id: 'redstone_block',
     name: 'Блок редстоуна',
-    sprite: '/items/redstone_block.png',
+    sprite: '/items/redstone_block.webp',
     maxStack: 64,
   },
   glowstone_block: {
     id: 'glowstone_block',
     name: 'Светящийся камень',
-    sprite: '/items/glowstone_block.png',
+    sprite: '/items/glowstone_block.webp',
     maxStack: 64,
   },
   brewing_stand: {
@@ -490,13 +490,13 @@ export const MINECRAFT_ITEMS = {
   white_wool: {
     id: 'white_wool',
     name: 'Белая шерсть',
-    sprite: '/items/white_wool.png',
+    sprite: '/items/white_wool.webp',
     maxStack: 64,
   },
   stone_bricks: {
     id: 'stone_bricks',
     name: "Кам'яна цегла",
-    sprite: '/items/stone_bricks.png',
+    sprite: '/items/stone_bricks.webp',
     maxStack: 64,
   },
   lever: {
@@ -514,13 +514,13 @@ export const MINECRAFT_ITEMS = {
   bamboo_block: {
     id: 'bamboo_block',
     name: 'Блок бамбука',
-    sprite: '/items/bamboo_block.png',
+    sprite: '/items/bamboo_block.webp',
     maxStack: 64,
   },
   nether_wart_block: {
     id: 'nether_wart_block',
     name: 'Блок незерского нароста',
-    sprite: '/items/nether_wart_block.png',
+    sprite: '/items/nether_wart_block.webp',
     maxStack: 64,
   }
 };

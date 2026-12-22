@@ -59,6 +59,8 @@ export default function BrewingStandWidget({ potion, inModal = false }) {
                   }}
                   width="32"
                   height="32"
+                  loading="lazy"
+                  decoding="async"
                   className="mw-file-element"
                   draggable="false"
                 />
@@ -106,6 +108,8 @@ export default function BrewingStandWidget({ potion, inModal = false }) {
                         }}
                         width="32"
                         height="32"
+                        loading="lazy"
+                        decoding="async"
                         className="mw-file-element"
                         draggable="false"
                       />

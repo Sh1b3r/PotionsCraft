@@ -275,7 +275,7 @@ export const POTIONS_DATA = [
     effectIcon: '/Oozing_JE1_BE1.png',    description: "У разі смерти спавнить двох слимаків 2-го розміру поруч.",
     base: 'Незграбне зілля',
     ingredient: 'Слизовий блок',
-    ingredientSprite: '/items/slime_block.png',
+    ingredientSprite: '/items/slime_block.webp',
     baseSprite: '/items/water_bottle.png',
     effectName: 'Слизькість',
     duration: '3:00'
@@ -305,7 +305,7 @@ export const POTIONS_DATA = [
     effectIcon: '/Infested_JE1_BE1.png',    description: 'Дає 10% шанс спавну 1-3 лусочниць при отриманні шкоди.',
     base: 'Незграбне зілля',
     ingredient: "Камінь",
-    ingredientSprite: '/items/stone.png',
+    ingredientSprite: '/items/stone.webp',
     baseSprite: '/items/water_bottle.png',
     effectName: 'Зараження',
     duration: '3:00'

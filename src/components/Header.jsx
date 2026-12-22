@@ -44,6 +44,8 @@ export default function Header({
               id="logoday"
               alt="PotionsCraft Logo"
               className="logo"
+              decoding="async"
+              fetchPriority="high"
               onError={(e) => {
                 if (e.currentTarget.src !== window.location.origin + logoDaySrc) {
                   e.currentTarget.src = logoDaySrc;
@@ -103,7 +105,7 @@ export default function Header({
           title={t('achievements')}
           aria-label={t('achievements')}
         >
-          <img src="/items/advancements_book.svg" alt={t('achievements')} className="mc-header-adv-icon" />
+          <img src="/items/advancements_book.svg" alt={t('achievements')} className="mc-header-adv-icon" decoding="async" />
         </button>
 
         {/* Authentic Minecraft Lever Toggle Switch (From Uiverse.io by zl306) */}

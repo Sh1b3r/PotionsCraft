@@ -133,7 +133,7 @@ export default function MobileStationShell({
 
           <div className="mc-mobile-heading-right">
             <button type="button" className="mc-pocket-btn mc-pocket-achievements-btn" onClick={openAchievements} aria-label={t('achievements')} title={t('achievements')}>
-              <img src="/items/advancements_book.svg" alt={t('achievements')} className="mc-pocket-adv-icon" />
+              <img src="/items/advancements_book.svg" alt={t('achievements')} className="mc-pocket-adv-icon" loading="lazy" decoding="async" />
             </button>
             <label
               className="switch mc-mobile-theme-switch"

@@ -323,7 +323,7 @@ export const BREWING_STAND_DATA = {
     "reagent": {
       "title": "Слизовий блок",
       "wikiSrc": "https://minecraft.wiki/images/Invicon_Slime_Block.png?64b63",
-      "localSrc": "/items/slime_block.png"
+      "localSrc": "/items/slime_block.webp"
     },
     "output1": null,
     "output2": {
@@ -359,7 +359,7 @@ export const BREWING_STAND_DATA = {
     "reagent": {
       "title": "Камінь",
       "wikiSrc": "https://minecraft.wiki/images/Invicon_Stone.png?909de",
-      "localSrc": "/items/stone.png"
+      "localSrc": "/items/stone.webp"
     },
     "output1": null,
     "output2": {

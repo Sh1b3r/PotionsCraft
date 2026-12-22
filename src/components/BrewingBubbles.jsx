@@ -14,6 +14,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
           alt=""
           width="24"
           height={height}
+          loading="lazy"
+          decoding="async"
           className="mc-bubbles-texture mc-bubbles-light"
           draggable="false"
         />
@@ -22,6 +24,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
           alt=""
           width="24"
           height={height}
+          loading="lazy"
+          decoding="async"
           className="mc-bubbles-texture mc-bubbles-dark"
           draggable="false"
         />
@@ -38,6 +42,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
           alt=""
           width="24"
           height={height}
+          loading="lazy"
+          decoding="async"
           className="mc-bubbles-texture mc-bubbles-light"
           draggable="false"
         />
@@ -46,6 +52,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
           alt=""
           width="24"
           height={height}
+          loading="lazy"
+          decoding="async"
           className="mc-bubbles-texture mc-bubbles-dark"
           draggable="false"
         />
@@ -61,6 +69,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
         alt=""
         width="24"
         height={height}
+        loading="lazy"
+        decoding="async"
         className="mc-bubbles-texture mc-bubbles-light"
         draggable="false"
       />
@@ -69,6 +79,8 @@ export default function BrewingBubbles({ isBrewing = false, frameIndex = null, h
         alt=""
         width="24"
         height={height}
+        loading="lazy"
+        decoding="async"
         className="mc-bubbles-texture mc-bubbles-dark"
         draggable="false"
       />

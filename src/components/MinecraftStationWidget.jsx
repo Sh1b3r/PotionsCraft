@@ -1456,6 +1456,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
             src={fuelSlot.sprite}
             alt={getItemName(fuelSlot.itemId || fuelSlot.id) || fuelSlot.name}
             className="mc-item-icon"
+            loading="lazy"
+            decoding="async"
             draggable="false"
           />
           {fuelSlot.count > 1 && (
@@ -1467,6 +1469,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
           src="/mc_blaze_watermark.png"
           alt={getItemName('blaze_powder')}
           className="mc-fuel-blaze-watermark"
+          loading="lazy"
+          decoding="async"
         />
       )}
     </div>
@@ -1489,6 +1493,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
             src={brewingIngredient.sprite}
             alt={getItemName(brewingIngredient.itemId || brewingIngredient.id) || brewingIngredient.name}
             className="mc-item-icon"
+            loading="lazy"
+            decoding="async"
             draggable="false"
           />
           {brewingIngredient.count > 1 && (
@@ -1532,6 +1538,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                 src={bottle.sprite}
                 alt={getItemName(bottle.itemId || bottle.id) || bottle.name}
                 className="mc-item-icon"
+                loading="lazy"
+                decoding="async"
                 draggable="false"
               />
               {bottle.count > 1 && (
@@ -1613,6 +1621,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                                   src={slotItem.sprite}
                                   alt={getItemName(slotItem.itemId || slotItem.id) || slotItem.name}
                                   className="mc-item-icon"
+                                  loading="lazy"
+                                  decoding="async"
                                   draggable="false"
                                 />
                                 {slotItem.count > 1 && (
@@ -1632,6 +1642,8 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
                           src="/mc_crafting_arrow.png"
                           alt={t('station_craft_arrow')}
                           className="mc-pixel-crafting-arrow"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
 

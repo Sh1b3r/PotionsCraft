@@ -127,6 +127,7 @@ export default function BaseModifiersTable({ onSelectModifier }) {
                           width="32"
                           height="32"
                           loading="lazy"
+                          decoding="async"
                         />
                       </span>
                     </span>

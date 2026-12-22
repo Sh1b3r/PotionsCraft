@@ -37,7 +37,7 @@ export default function EasterEggModal({ type, onClose }) {
       {type === 'no' && (
         <div className="no-content" onClick={(e) => e.stopPropagation()}>
           <h1>{t('easter_egg_no_title')}</h1>
-          <img src="/photo_5429111156800356839_x.jpg" alt="No." />
+          <img src="/photo_5429111156800356839_x.webp" alt="No." loading="lazy" decoding="async" />
           <h2>{t('easter_egg_no_sub')}</h2>
         </div>
       )}
@@ -50,7 +50,7 @@ export default function EasterEggModal({ type, onClose }) {
           <div className="shooting-star"></div>
           <div className="shooting-star"></div>
           <div className="shooting-star"></div>
-          <img src="/photo_5429299422396807543_x.jpg" alt="Herobrine" />
+          <img src="/photo_5429299422396807543_x.webp" alt="Herobrine" loading="lazy" decoding="async" />
           <h1>{t('easter_egg_heroine_sub')}</h1>
         </div>
       )}

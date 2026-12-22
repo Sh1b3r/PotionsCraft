@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   SUPPORTED_LANGUAGES,
   UI_TRANSLATIONS,
@@ -68,6 +70,24 @@ describe('12-language localization integrity', () => {
   it('has no dead .mp4 video references left in POTIONS_DATA', () => {
     for (const p of POTIONS_DATA) {
       expect(p.video).toBeUndefined();
+    }
+  });
+
+  it('has zero broken public image paths in MINECRAFT_ITEMS and POTIONS_DATA', () => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    for (const [id, item] of Object.entries(MINECRAFT_ITEMS)) {
+      if (item.sprite) {
+        const filePath = path.join(publicDir, item.sprite.replace(/^\//, ''));
+        expect(fs.existsSync(filePath), `Missing sprite for ${id}: ${item.sprite}`).toBe(true);
+      }
+    }
+    for (const p of POTIONS_DATA) {
+      for (const field of ['icon', 'effectIcon', 'secondaryEffectIcon', 'ingredientSprite', 'baseSprite']) {
+        if (p[field]) {
+          const filePath = path.join(publicDir, p[field].replace(/^\//, ''));
+          expect(fs.existsSync(filePath), `Missing ${field} for ${p.id}: ${p[field]}`).toBe(true);
+        }
+      }
     }
   });
 });

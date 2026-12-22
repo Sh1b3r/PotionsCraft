@@ -4,7 +4,7 @@ import { STATION_CRAFTING_RECIPES, canFillStationRecipe } from '../data/stationC
 import { useI18n } from '../i18n';
 
 function Item({ item }) {
-  return item && <><img className="mc-item-icon" src={item.sprite} alt="" draggable="false" />{item.count > 1 && <span className="mc-item-count mc-pocket-count">{item.count}</span>}</>;
+  return item && <><img className="mc-item-icon" src={item.sprite} alt="" loading="lazy" decoding="async" draggable="false" />{item.count > 1 && <span className="mc-item-count mc-pocket-count">{item.count}</span>}</>;
 }
 export default function BedrockStationView({ inventory, grid, output, brewingStage, controls, settings, fillRecipe, craft, clearGrid, fuelCharges, progress, brewing, message, containers, collectContainers, onTabChange }) {
   const { t, getItemName } = useI18n();
@@ -76,7 +76,7 @@ export default function BedrockStationView({ inventory, grid, output, brewingSta
               const recipeItemName = getItemName(recipe.id) || MINECRAFT_ITEMS[recipe.id].name;
               const available = canFillStationRecipe(recipe, [...inventory, ...grid]);
               return <button type="button" key={recipe.id} className={`mc-pocket-recipe ${available ? 'is-available' : ''}`} aria-label={recipeItemName} onClick={() => { changeTab('crafting'); setPreview(fillRecipe(recipe) ? null : recipe); }}>
-                <img src={MINECRAFT_ITEMS[recipe.id].sprite} alt="" /><span>{recipeItemName}<small>{available ? t('pocket_can_craft') : t('pocket_lacks_materials')}</small></span>
+                <img src={MINECRAFT_ITEMS[recipe.id].sprite} alt="" loading="lazy" decoding="async" /><span>{recipeItemName}<small>{available ? t('pocket_can_craft') : t('pocket_lacks_materials')}</small></span>
               </button>;
             })}</div>
           </>}
@@ -93,7 +93,7 @@ export default function BedrockStationView({ inventory, grid, output, brewingSta
           <div className="mc-pocket-crafting">
             {preview && <div className="mc-pocket-missing" role="status">{t('pocket_for_item', { name: getItemName(preview.id) || MINECRAFT_ITEMS[preview.id].name })} {Object.entries(preview.grid.reduce((counts, id) => { if (id) counts[id] = (counts[id] || 0) + 1; return counts; }, {})).map(([id, count]) => `${getItemName(id) || MINECRAFT_ITEMS[id].name} × ${count}`).join(', ')}<button type="button" onClick={() => setPreview(null)} aria-label="✕">✕</button></div>}
             <div className="mc-pocket-crafting-row"><div className="mc-pocket-crafting-grid">{grid.map((item, index) => slot('crafting', index, item))}</div>
-              <div className="mc-pocket-craft-arrow-box"><img className="mc-pixel-crafting-arrow mc-pocket-craft-arrow" src="/mc_crafting_arrow.png" alt="" /></div>
+              <div className="mc-pocket-craft-arrow-box"><img className="mc-pixel-crafting-arrow mc-pocket-craft-arrow" src="/mc_crafting_arrow.png" alt="" loading="lazy" decoding="async" /></div>
               <div className="mc-pocket-output-column"><button type="button" className="mc-pocket-slot mc-pocket-output" aria-label={output ? `${getItemName(output.itemId || output.id) || output.name}` : t('pocket_output')}
                 onPointerDown={startCraft} onPointerUp={finishCraft} onPointerCancel={finishCraft} onLostPointerCapture={finishCraft}
                 onClick={e => { if (!e.detail && output) craftRef.current(); }}><Item item={output} /></button>
