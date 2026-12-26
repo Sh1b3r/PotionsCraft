@@ -53,7 +53,7 @@ export const MINECRAFT_ITEMS = {
     sprite: '/items/gold_ingot.png', maxStack: 64,
   },
   turtle_scute: {
-    id: 'turtle_scute', name: 'Щиток черепахи',
+    id: 'turtle_scute', name: 'Черепаший щиток',
     sprite: '/items/turtle_scute.png', maxStack: 64,
   },
   bamboo: {
@@ -192,7 +192,7 @@ export const MINECRAFT_ITEMS = {
   },
   awkward_potion: {
     id: 'awkward_potion',
-    name: 'Грубое зелье',
+    name: 'Мутное зелье',
     sprite: '/items/water_bottle.png',
     maxStack: 1,
     isPotion: true,
@@ -363,7 +363,7 @@ export const MINECRAFT_ITEMS = {
   potion_wind_charging: {
     id: 'potion_wind_charging',
     catalogId: 'wind_charging',
-    name: 'Зелье ветряного заряда',
+    name: 'Зелье ветрового заряда',
     sprite: '/Potion_of_Wind_Charging_JE1_BE1.png',
     maxStack: 1,
     isPotion: true,

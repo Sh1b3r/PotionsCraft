@@ -197,21 +197,9 @@ export function I18nProvider({ children }) {
               ? 'splash'
               : 'regular');
         const waterBottleTranslations = {
-          regular: {
-            ru: 'Бутылочка воды', uk: 'Пляшечка води', en: 'Water Bottle', de: 'Wasserflasche',
-            fr: "Fiole d'eau", es: 'Botella con agua', pl: 'Butelka wody', pt: 'Frasco de Água',
-            it: "Ampolla d'acqua", zh: '水瓶', ja: '水入り瓶', ko: '물병'
-          },
-          splash: {
-            ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшечка води', en: 'Splash Water Bottle', de: 'Wurfwasserflasche',
-            fr: "Fiole d'eau jetable", es: 'Botella arrojadiza con agua', pl: 'Rzucana butelka wody', pt: 'Frasco de Água Arremessável',
-            it: "Ampolla da lancio d'acqua", zh: '喷溅型水瓶', ja: 'スプラッシュ水入り瓶', ko: '투척용 물병'
-          },
-          lingering: {
-            ru: 'Оседающая бутылочка воды', uk: 'Осідальна пляшечка води', en: 'Lingering Water Bottle', de: 'Verweilwasserflasche',
-            fr: "Fiole d'eau persistante", es: 'Botella con agua persistente', pl: 'Trwała butelka wody', pt: 'Frasco de Água Prolongado',
-            it: "Ampolla persistente d'acqua", zh: '滞留型水瓶', ja: '残留水入り瓶', ko: '잔류형 물병'
-          }
+          regular: { ru: 'Бутылочка воды', uk: 'Пляшка води', en: 'Water Bottle', de: 'Wasserflasche', fr: 'Fiole d\'eau', es: 'Frasco con agua', pl: 'Butelka wody', pt: 'Frasco de Água', it: 'Ampolla d\'acqua', zh: '水瓶', ja: '水入り瓶', ko: '물병' },
+          splash: { ru: 'Взрывная бутылочка воды', uk: 'Вибухова пляшка води', en: 'Splash Water Bottle', de: 'Werfbare Wasserflasche', fr: 'Fiole d\'eau jetable', es: 'Frasco con agua arrojadizo', pl: 'Miotana butelka wody', pt: 'Frasco de Água Arremessável', it: 'Ampolla d\'acqua da lancio', zh: '喷溅型水瓶', ja: '水入りスプラッシュ瓶', ko: '투척용 물병' },
+          lingering: { ru: 'Бутылочка с водяной взвесью', uk: 'Осідальна пляшка води', en: 'Lingering Water Bottle', de: 'Verweilende Wasserflasche', fr: 'Fiole d\'eau persistante', es: 'Frasco con agua persistente', pl: 'Trwała butelka wody', pt: 'Frasco de Água Prolongado', it: 'Ampolla d\'acqua persistente', zh: '滞留型水瓶', ja: '水入り残留瓶', ko: '잔류형 물병' }
         };
         return waterBottleTranslations[waterDelivery]?.[lang] ||
                waterBottleTranslations[waterDelivery]?.en ||
