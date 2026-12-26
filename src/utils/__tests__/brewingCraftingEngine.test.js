@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { checkCraftingRecipe, getBrewingResult, canBrew } from '../brewingCraftingEngine.js';
 import { MINECRAFT_ITEMS } from '../../data/minecraftItemIcons.js';
+import { buildInitialInventory } from '../../data/initialStationInventory.js';
 import {
   POTION_VARIANTS,
   TOTAL_VARIANTS_COUNT,
@@ -228,5 +229,25 @@ describe('canBrew', () => {
     expect(canBrew(null, [water, null, null], 10)).toBe(false);
     expect(canBrew(slot('sugar'), [water, null, null], 10)).toBe(false);
     expect(canBrew(wart, [null, water, null], 1)).toBe(true);
+  });
+});
+
+describe('buildInitialInventory', () => {
+  it('always includes ice_ball and every brewing reagent in the 72-slot station inventory', () => {
+    const required = [
+      'blaze_powder', 'water_bottle', 'awkward_potion', 'nether_wart',
+      'redstone', 'glowstone', 'gunpowder', 'dragons_breath', 'fermented_spider_eye',
+      'sugar', 'golden_carrot', 'glistering_melon', 'magma_cream', 'ghast_tear',
+      'spider_eye', 'pufferfish', 'rabbit_foot', 'phantom_membrane', 'turtle_shell',
+      'slime_block', 'cobweb', 'stone', 'breeze_rod', 'ice_ball',
+    ];
+    for (let run = 0; run < 20; run++) {
+      const inv = buildInitialInventory();
+      expect(inv.length).toBe(72);
+      const ids = new Set(inv.filter(Boolean).map((item) => item.itemId));
+      for (const reqId of required) {
+        expect(ids.has(reqId), `Missing ${reqId} in station inventory`).toBe(true);
+      }
+    }
   });
 });
