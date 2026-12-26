@@ -26,7 +26,8 @@ export const POTION_CONFIGS = [
   { id: 'potion_oozing', catalogId: 'oozing', name: 'Зелье просачивания', extendable: false, upgradable: false },
   { id: 'potion_weaving', catalogId: 'weaving', name: 'Зелье плетения', extendable: false, upgradable: false },
   { id: 'potion_infestation', catalogId: 'infestation', name: 'Зелье заражения', extendable: false, upgradable: false },
-  { id: 'potion_wind_charging', catalogId: 'wind_charging', name: 'Зелье ветряного заряда', extendable: false, upgradable: false }
+  { id: 'potion_wind_charging', catalogId: 'wind_charging', name: 'Зелье ветрозаряда', extendable: false, upgradable: false },
+  { id: 'potion_freezing', catalogId: 'freezing', name: 'Зелье замерзания', extendable: true, upgradable: false }
 ];
 
 const DELIVERIES = [

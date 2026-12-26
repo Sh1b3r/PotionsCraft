@@ -39,6 +39,7 @@ const GUARANTEED_BREWING_SUPPLIES = [
   ['cobweb', 2, 6],
   ['stone', 8, 20],
   ['breeze_rod', 2, 8],
+  ['ice_ball', 2, 8],
 
   // Raw crafting components to make reagents in the 3x3 table
   ['glass', 6, 18],

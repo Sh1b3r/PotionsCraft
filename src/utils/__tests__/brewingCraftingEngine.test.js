@@ -94,7 +94,7 @@ describe('getBrewingResult', () => {
     expect(getBrewingResult(water, 'sugar')).toBeNull();
   });
 
-  it('brews all 15 awkward-based effect potions including 1.21 Trial Chambers potions', () => {
+  it('brews all 16 awkward-based effect potions including 1.21 Trial Chambers & 26.4 Freezing potions', () => {
     const expected = [
       ['sugar', 'potion_swiftness'],
       ['magma_cream', 'potion_fire_resistance'],
@@ -111,6 +111,7 @@ describe('getBrewingResult', () => {
       ['cobweb', 'potion_weaving'],
       ['stone', 'potion_infestation'],
       ['breeze_rod', 'potion_wind_charging'],
+      ['ice_ball', 'potion_freezing'],
     ];
     for (const [reagent, potionId] of expected) {
       expect(getBrewingResult(awkward, reagent)?.itemId).toBe(potionId);
@@ -161,8 +162,8 @@ describe('getBrewingResult', () => {
     expect(getBrewingResult(lingering, 'dragons_breath')).toBeNull();
   });
 
-  it('can brew and identify all 135 canonical Minecraft potion variants starting from water_bottle', () => {
-    expect(TOTAL_VARIANTS_COUNT).toBe(135);
+  it('can brew and identify all 141 canonical Minecraft potion variants starting from water_bottle', () => {
+    expect(TOTAL_VARIANTS_COUNT).toBe(141);
 
     const allIngredients = [
       'nether_wart',
@@ -186,6 +187,7 @@ describe('getBrewingResult', () => {
       'cobweb',
       'stone',
       'breeze_rod',
+      'ice_ball',
     ];
 
     const discovered = new Map();
@@ -209,7 +211,7 @@ describe('getBrewingResult', () => {
     const expectedKeys = POTION_VARIANTS.map((v) => v.key);
     const missing = expectedKeys.filter((k) => !discovered.has(k));
     expect(missing).toEqual([]);
-    expect(discovered.size).toBe(135);
+    expect(discovered.size).toBe(141);
 
     const stats = getVariantStats([...discovered.keys()]);
     expect(stats.percentage).toBe(100);

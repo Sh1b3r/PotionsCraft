@@ -157,6 +157,9 @@ export default function PotionDescriptionContent({ potionId, description, compac
     case 'wind_charging':
       return <span className="wiki-effect-desc">{d.wind_charging}</span>;
 
+    case 'freezing':
+      return <span className="wiki-effect-desc">{d.freezing}</span>;
+
     case 'turtle_master':
       return (
         <span className="wiki-effect-desc">

@@ -326,6 +326,25 @@ export const POTIONS_DATA = [
     duration: '3:00'
   },
   {
+    id: 'freezing',
+    name: 'Зілля замороження',
+    category: 'negative',
+    color: '#79d8f5',
+    emissive: '#4cc3f7',
+    icon: '/Potion_of_Freezing_JE1.png',
+    effectIcon: '/Freezing_JE1_BE1.png',
+    description: 'Заморожує ціль, сповільнює рух і завдає шкоди від обмороження з часом. Ефект нейтралізується шкіряною бронею.',
+    base: 'Незграбне зілля',
+    ingredient: 'Льодяна куля',
+    ingredientSprite: '/items/ice_ball.png',
+    baseSprite: '/items/water_bottle.png',
+    effectName: 'Замороження',
+    duration: '0:45',
+    upgrades: {
+      redstone: '1:30'
+    }
+  },
+  {
     id: 'turtle_master',
     name: 'Зілля майстра черепах',
     category: 'mixed',
@@ -359,6 +378,7 @@ export const BREWING_INGREDIENTS = [
   { id: 'golden_carrot', name: 'Золота морква', color: '#ffaa00', creates: 'night_vision', desc: 'Зілля нічного бачення' },
   { id: 'rabbit_foot', name: "Кроляча лапка", color: '#bb9977', creates: 'leaping', desc: 'Зілля стрибучості' },
   { id: 'phantom_membrane', name: 'Мембрана фантома', color: '#ccccdd', creates: 'slow_falling', desc: 'Зілля повільного падіння' },
+  { id: 'ice_ball', name: 'Льодяна куля', color: '#79d8f5', creates: 'freezing', desc: 'Зілля замороження' },
   { id: 'fermented_eye', name: 'Мариноване павуче око', color: '#442222', creates: 'weakness', desc: 'Зілля слабкості або інверсія ефектів' },
   { id: 'redstone', name: 'Редстоун (червоний пил)', color: '#ff2200', modifies: 'duration', desc: 'Збільшує тривалість зілля' },
   { id: 'glowstone', name: 'Світлопил (світляний пил)', color: '#ffee44', modifies: 'potency', desc: 'Збільшує силу ефекту (Рівень II)' },

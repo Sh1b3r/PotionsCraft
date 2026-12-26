@@ -388,6 +388,23 @@ export const BREWING_STAND_DATA = {
     },
     "output3": null
   },
+  "freezing": {
+    "potionId": "freezing",
+    "wikiTitle": "Зілля замороження (0:45)",
+    "reagent": {
+      "title": "Льодяна куля",
+      "wikiSrc": "https://minecraft.wiki/images/Ice_Ball_JE1_BE1.png",
+      "localSrc": "/items/ice_ball.png"
+    },
+    "output1": null,
+    "output2": {
+      "title": "Незграбне зілля",
+      "wikiSrc": "https://minecraft.wiki/images/Invicon_Water_Bottle.png?3fd59",
+      "localSrc": "/items/water_bottle.png",
+      "text": "&7Немає ефектів"
+    },
+    "output3": null
+  },
   "turtle_master": {
     "potionId": "turtle_master",
     "wikiTitle": "Зілля майстра черепах ( 0:20)",

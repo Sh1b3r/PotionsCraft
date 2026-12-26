@@ -327,6 +327,9 @@ export function getBrewingResult(bottleItem, ingredientId) {
       case 'breeze_rod':
         baseRes = { itemId: 'potion_wind_charging', count: 1, ...MINECRAFT_ITEMS.potion_wind_charging };
         break;
+      case 'ice_ball':
+        baseRes = { itemId: 'potion_freezing', count: 1, ...MINECRAFT_ITEMS.potion_freezing };
+        break;
       default:
         break;
     }
@@ -431,7 +434,8 @@ export function getBrewingResult(bottleItem, ingredientId) {
       'potion_water_breathing',
       'potion_leaping',
       'potion_slow_falling',
-      'potion_turtle_master'
+      'potion_turtle_master',
+      'potion_freezing'
     ];
     if (extendable.includes(bId)) {
       const baseDef = MINECRAFT_ITEMS[bId];

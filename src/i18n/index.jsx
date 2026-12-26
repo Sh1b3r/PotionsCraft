@@ -95,6 +95,7 @@ export function I18nProvider({ children }) {
       weaving: 'cobweb',
       infestation: 'stone',
       wind_charging: 'breeze_rod',
+      freezing: 'ice_ball',
       turtle_master: 'turtle_shell',
     };
 

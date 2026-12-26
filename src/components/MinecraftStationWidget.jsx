@@ -47,6 +47,7 @@ export const VALID_BREWING_REAGENTS = new Set([
   'cobweb',
   'stone',
   'breeze_rod',
+  'ice_ball',
   'redstone',
   'glowstone',
   'gunpowder',
@@ -1234,7 +1235,7 @@ export default function MinecraftStationWidget({ isDark, onToggleTheme }) {
 
       // Ingredient resolution
       const spritePath = wikiData?.reagent?.localSrc || potionDef?.ingredientSprite || '';
-      let reagentKey = spritePath.replace(/^\/items\//, '').replace(/\.png$/, '');
+      let reagentKey = spritePath.replace(/^\/items\//, '').replace(/\.(png|webp)$/, '');
       if (reagentKey === 'glistering_melon_slice') reagentKey = 'glistering_melon';
       if (!MINECRAFT_ITEMS[reagentKey]) {
         if (reagentKey.includes('nether_wart')) reagentKey = 'nether_wart';

@@ -19,5 +19,6 @@
   <url><loc>https://potions-craft.vercel.app/?potion=weaving</loc><priority>0.8</priority></url>
   <url><loc>https://potions-craft.vercel.app/?potion=infestation</loc><priority>0.8</priority></url>
   <url><loc>https://potions-craft.vercel.app/?potion=wind_charging</loc><priority>0.8</priority></url>
+  <url><loc>https://potions-craft.vercel.app/?potion=freezing</loc><priority>0.8</priority></url>
   <url><loc>https://potions-craft.vercel.app/?potion=turtle_master</loc><priority>0.8</priority></url>
 </urlset>

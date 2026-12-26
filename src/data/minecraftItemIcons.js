@@ -522,6 +522,21 @@ export const MINECRAFT_ITEMS = {
     name: 'Блок незерского нароста',
     sprite: '/items/nether_wart_block.webp',
     maxStack: 64,
+  },
+  ice_ball: {
+    id: 'ice_ball',
+    name: 'Ледышка',
+    sprite: '/items/ice_ball.png',
+    maxStack: 16,
+  },
+  potion_freezing: {
+    id: 'potion_freezing',
+    catalogId: 'freezing',
+    name: 'Зелье замерзания',
+    sprite: '/Potion_of_Freezing_JE1.png',
+    maxStack: 1,
+    isPotion: true,
+    potionEffectColor: '#79d8f5',
   }
 };
 
